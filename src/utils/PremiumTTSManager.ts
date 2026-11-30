@@ -21,10 +21,11 @@ class PremiumTTSManagerImpl {
   private audioCtx: AudioContext | null = null;
   private cache = new Map<string, AudioBuffer>();
   private currentSource: AudioBufferSourceNode | null = null;
-  private inflight = new Map<string, Promise<AudioBuffer>>();
+  private inflight = new Map<string, Promise<AudioBuffer | null>>();
   private playGeneration = 0;
   private browserVoices: SpeechSynthesisVoice[] = [];
   private voicesHooked = false;
+  private premiumUnavailable = false;
 
   private getContext(): AudioContext {
     if (!this.audioCtx) {
@@ -86,7 +87,9 @@ class PremiumTTSManagerImpl {
     this.currentSource = null;
   }
 
-  private async fetchAndDecode(word: string): Promise<AudioBuffer> {
+  private async fetchAndDecode(word: string): Promise<AudioBuffer | null> {
+    if (this.premiumUnavailable) return null;
+
     const key = `${CACHE_KEY_PREFIX}${word.toLowerCase()}`;
     const cached = this.cache.get(key);
     if (cached) return cached;
@@ -101,11 +104,11 @@ class PremiumTTSManagerImpl {
         body: JSON.stringify({ text: word, voiceHint: FALLBACK_VOICE_HINT }),
       });
 
-      if (!res.ok) {
-        const detail = await res.text().catch(() => "");
-        throw new Error(
-          `Premium TTS failed (${res.status}): ${detail || res.statusText}`,
-        );
+      const contentType = res.headers.get("content-type") ?? "";
+      if (!res.ok || !contentType.includes("audio/")) {
+        this.premiumUnavailable = true;
+        this.inflight.delete(key);
+        return null;
       }
 
       const arrayBuffer = await res.arrayBuffer();
@@ -114,9 +117,9 @@ class PremiumTTSManagerImpl {
       this.cache.set(key, audioBuffer);
       this.inflight.delete(key);
       return audioBuffer;
-    })().catch((err) => {
+    })().catch(() => {
       this.inflight.delete(key);
-      throw err;
+      return null;
     });
 
     this.inflight.set(key, job);
@@ -232,16 +235,11 @@ class PremiumTTSManagerImpl {
       /* ignore */
     }
 
-    try {
-      const buffer = await this.fetchAndDecode(text);
-      if (generation !== this.playGeneration) return;
+    const buffer = await this.fetchAndDecode(text);
+    if (generation !== this.playGeneration) return;
+    if (buffer) {
       this.playBuffer(buffer, options.gain ?? 1.35);
-    } catch (err) {
-      if (generation !== this.playGeneration) return;
-      console.warn(
-        "[PremiumTTSManager] premium TTS unavailable, using browser voice",
-        err,
-      );
+    } else {
       this.playBrowserFallback(text);
     }
   }

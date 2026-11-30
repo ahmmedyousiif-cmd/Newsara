@@ -11,7 +11,7 @@ export default function SettingsPage() {
   const { fontScale, setFontScale } = usePreferences();
 
   return (
-    <div dir="rtl" className="flex flex-col gap-8">
+    <div dir="rtl" className="flex flex-col gap-8 px-4 pt-5">
       <header>
         <h1 className="text-2xl font-extrabold text-black dark:text-white">
           الإعدادات

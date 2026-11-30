@@ -28,9 +28,30 @@ export function PwaRegister() {
     if (standalone) setInstalled(true);
 
     if ("serviceWorker" in navigator) {
-      void navigator.serviceWorker.register("/sw.js").catch(() => {
-        /* ignore registration errors in unsupported contexts */
-      });
+      if (process.env.NODE_ENV === "production") {
+        void navigator.serviceWorker.register("/sw.js").catch(() => {
+          /* ignore registration errors in unsupported contexts */
+        });
+      } else {
+        void navigator.serviceWorker
+          .getRegistrations()
+          .then((registrations) =>
+            Promise.all(registrations.map((reg) => reg.unregister())),
+          )
+          .catch(() => {});
+        if ("caches" in window) {
+          void caches
+            .keys()
+            .then((keys) =>
+              Promise.all(
+                keys
+                  .filter((k) => k.startsWith("newlearn-"))
+                  .map((k) => caches.delete(k)),
+              ),
+            )
+            .catch(() => {});
+        }
+      }
     }
 
     const onBeforeInstallPrompt = (e: Event) => {

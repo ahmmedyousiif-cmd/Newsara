@@ -6,22 +6,21 @@ const DEEP_MALE_VOICE_ID = "pNInz6obpgDQGcFmaJgB";
 const MODEL_ID = "eleven_multilingual_v2";
 
 function getApiKey(): string | undefined {
-  return (
+  const key = (
     process.env.ELEVENLABS_API_KEY ||
     process.env.VITE_TTS_API_KEY ||
     process.env.TTS_API_KEY
-  );
+  )?.trim();
+  if (!key || key === "your_elevenlabs_api_key_here") return undefined;
+  return key;
 }
 
 export async function POST(request: Request) {
   const apiKey = getApiKey();
   if (!apiKey) {
     return NextResponse.json(
-      {
-        error:
-          "Missing ELEVENLABS_API_KEY. Add it to .env.local (see env.example).",
-      },
-      { status: 500 },
+      { available: false, reason: "missing_api_key" },
+      { status: 200 },
     );
   }
 
@@ -40,42 +39,54 @@ export async function POST(request: Request) {
     );
   }
 
-  const elevenRes = await fetch(
-    `https://api.elevenlabs.io/v1/text-to-speech/${DEEP_MALE_VOICE_ID}`,
-    {
-      method: "POST",
-      headers: {
-        "xi-api-key": apiKey,
-        "Content-Type": "application/json",
-        Accept: "audio/mpeg",
-      },
-      body: JSON.stringify({
-        text,
-        model_id: MODEL_ID,
-        voice_settings: {
-          stability: 0.88,
-          similarity_boost: 0.22,
-          style: 0.05,
-          use_speaker_boost: true,
+  try {
+    const elevenRes = await fetch(
+      `https://api.elevenlabs.io/v1/text-to-speech/${DEEP_MALE_VOICE_ID}`,
+      {
+        method: "POST",
+        headers: {
+          "xi-api-key": apiKey,
+          "Content-Type": "application/json",
+          Accept: "audio/mpeg",
         },
-      }),
-    },
-  );
+        body: JSON.stringify({
+          text,
+          model_id: MODEL_ID,
+          voice_settings: {
+            stability: 0.88,
+            similarity_boost: 0.22,
+            style: 0.05,
+            use_speaker_boost: true,
+          },
+        }),
+      },
+    );
 
-  if (!elevenRes.ok) {
-    const detail = await elevenRes.text().catch(() => "");
+    if (!elevenRes.ok) {
+      return NextResponse.json(
+        {
+          available: false,
+          reason:
+            elevenRes.status === 401 || elevenRes.status === 403
+              ? "invalid_api_key"
+              : "upstream_unavailable",
+        },
+        { status: 200 },
+      );
+    }
+
+    const audio = await elevenRes.arrayBuffer();
+    return new NextResponse(audio, {
+      status: 200,
+      headers: {
+        "Content-Type": "audio/mpeg",
+        "Cache-Control": "private, max-age=86400",
+      },
+    });
+  } catch {
     return NextResponse.json(
-      { error: "ElevenLabs request failed", detail },
-      { status: elevenRes.status },
+      { available: false, reason: "network_error" },
+      { status: 200 },
     );
   }
-
-  const audio = await elevenRes.arrayBuffer();
-  return new NextResponse(audio, {
-    status: 200,
-    headers: {
-      "Content-Type": "audio/mpeg",
-      "Cache-Control": "private, max-age=86400",
-    },
-  });
 }
