@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { AcademicLesson, AcademicUnit } from "@/lib/academicCatalog";
+import { rememberTopic } from "@/lib/learningProgress";
 
 export function LessonTopics({
   unit,
@@ -36,6 +37,7 @@ export function LessonTopics({
             <li key={topic.id}>
               <Link
                 href={topic.exercise.href}
+                onClick={() => rememberTopic(topic.id)}
                 className="block min-h-14 rounded-2xl border border-card-border bg-card px-4 py-4 shadow-sm active:scale-[0.98]"
               >
                 <span dir="ltr" className="block text-start text-base font-extrabold text-foreground">

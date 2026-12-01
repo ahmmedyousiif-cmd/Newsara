@@ -1,5 +1,6 @@
 const STORE_KEY = "sara-learning-progress-v1";
 const STUDENT_KEY = "sara-active-student";
+const LAST_TOPIC_KEY = "sara-last-topic";
 
 export type ExerciseRecord = {
   correct: number;
@@ -40,6 +41,17 @@ export function activeStudentId() {
 export function exerciseRecords(): Record<string, ExerciseRecord> {
   const store = readStore();
   return store.students[activeStudentId()]?.exercises ?? {};
+}
+
+export function rememberTopic(topicId: string) {
+  if (typeof window === "undefined" || !topicId) return;
+  window.localStorage.setItem(LAST_TOPIC_KEY, topicId);
+}
+
+export function lastTopicId(): string | null {
+  if (typeof window === "undefined") return null;
+  const id = window.localStorage.getItem(LAST_TOPIC_KEY);
+  return id && id.trim() ? id : null;
 }
 
 export function recordExerciseResult(input: {

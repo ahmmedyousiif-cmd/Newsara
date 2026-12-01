@@ -188,3 +188,15 @@ export function exercisesIn(grade: AcademicGrade): AcademicExercise[] {
     unit.lessons.flatMap((lesson) => lesson.topics.map((topic) => topic.exercise)),
   );
 }
+
+export function findTopic(topicId: string): AcademicTopic | null {
+  for (const grade of ACADEMIC_GRADES) {
+    for (const unit of grade.units) {
+      for (const lesson of unit.lessons) {
+        const topic = lesson.topics.find((item) => item.id === topicId);
+        if (topic) return topic;
+      }
+    }
+  }
+  return null;
+}
