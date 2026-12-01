@@ -239,6 +239,10 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
         percent={percent}
         date={date}
         perfect={firstTryCorrect === total}
+        sentences={items.map((entry) => ({
+          en: entry.spoken,
+          ar: entry.translationAr,
+        }))}
         onRetry={() => {
           setDone(false);
           setIndex(0);

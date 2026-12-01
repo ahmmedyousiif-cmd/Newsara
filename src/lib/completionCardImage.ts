@@ -7,6 +7,7 @@ export type CompletionCardImageInput = {
   percent: number;
   date: string;
   perfect: boolean;
+  sentences: { en: string; ar: string }[];
 };
 
 const PAPERS = [
@@ -53,7 +54,17 @@ export async function saveCompletionCardPng(input: CompletionCardImageInput) {
 
   const dark = document.documentElement.classList.contains("dark");
   const width = 720;
-  const height = 1040;
+  const rowHeight = 92;
+  const sentenceHeight = 88;
+  const cardTop = 120;
+  const rowsTop = 250;
+  const cardHeight =
+    rowsTop -
+    cardTop +
+    6 * rowHeight +
+    input.sentences.length * sentenceHeight +
+    36;
+  const height = cardTop + cardHeight + 80;
   const scale = 2;
   const canvas = document.createElement("canvas");
   canvas.width = width * scale;
@@ -77,7 +88,7 @@ export async function saveCompletionCardPng(input: CompletionCardImageInput) {
     for (const paper of PAPERS) drawPaper(ctx, paper);
   }
 
-  roundRect(ctx, 48, 120, width - 96, 800, 28);
+  roundRect(ctx, 48, cardTop, width - 96, cardHeight, 28);
   ctx.fillStyle = card;
   ctx.fill();
   ctx.strokeStyle = line;
@@ -100,7 +111,7 @@ export async function saveCompletionCardPng(input: CompletionCardImageInput) {
   ];
 
   rows.forEach(([label, value], index) => {
-    const y = 250 + index * 92;
+    const y = rowsTop + index * rowHeight;
     roundRect(ctx, 78, y, width - 156, 72, 18);
     ctx.fillStyle = row;
     ctx.fill();
@@ -115,6 +126,20 @@ export async function saveCompletionCardPng(input: CompletionCardImageInput) {
     ctx.fillStyle = ink;
     ctx.font = `800 24px ${family}`;
     ctx.fillText(value, 104, y + 46);
+  });
+
+  input.sentences.forEach((sentence, index) => {
+    const y = rowsTop + rows.length * rowHeight + index * sentenceHeight;
+    ctx.direction = "ltr";
+    ctx.textAlign = "left";
+    ctx.fillStyle = ink;
+    ctx.font = `800 22px ${family}`;
+    ctx.fillText(sentence.en, 104, y + 30);
+    ctx.direction = "rtl";
+    ctx.textAlign = "right";
+    ctx.fillStyle = muted;
+    ctx.font = `700 20px ${family}`;
+    ctx.fillText(sentence.ar, width - 104, y + 64);
   });
 
   const blob = await new Promise<Blob | null>((resolve) => {

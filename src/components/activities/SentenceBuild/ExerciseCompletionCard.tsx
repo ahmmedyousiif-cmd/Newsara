@@ -14,6 +14,7 @@ type ExerciseCompletionCardProps = {
   percent: number;
   date: string;
   perfect: boolean;
+  sentences: { en: string; ar: string }[];
   onRetry: () => void;
   onHome: () => void;
 };
@@ -38,6 +39,7 @@ export function ExerciseCompletionCard({
   percent,
   date,
   perfect,
+  sentences,
   onRetry,
   onHome,
 }: ExerciseCompletionCardProps) {
@@ -71,6 +73,7 @@ export function ExerciseCompletionCard({
       percent,
       date,
       perfect,
+      sentences,
     }).finally(() => setSaving(false));
   };
 
@@ -114,7 +117,8 @@ export function ExerciseCompletionCard({
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ type: "spring", stiffness: 380, damping: 28 }}
-        className="relative z-10 max-h-full overflow-hidden rounded-2xl border border-[#EDD9BC] bg-card px-4 py-4 shadow-md dark:border-white/10"
+        className="relative z-10 max-h-full overflow-y-auto rounded-2xl border border-[#EDD9BC] bg-card px-4 py-4 shadow-md dark:border-white/10"
+        style={{ touchAction: "pan-y" }}
       >
         <motion.p
           initial={{ scale: 0.9 }}
@@ -137,6 +141,21 @@ export function ExerciseCompletionCard({
             </div>
           ))}
         </dl>
+        <ul className="mt-3 space-y-2">
+          {sentences.map((sentence) => (
+            <li
+              key={sentence.en}
+              className="rounded-2xl bg-cream-soft px-3 py-2 dark:bg-[#1A2C34]"
+            >
+              <p dir="ltr" className="text-start text-sm font-extrabold text-slate-900 dark:text-white">
+                {sentence.en}
+              </p>
+              <p dir="rtl" className="mt-0.5 text-sm font-bold text-slate-500">
+                {sentence.ar}
+              </p>
+            </li>
+          ))}
+        </ul>
         <button
           type="button"
           data-review="retry"
