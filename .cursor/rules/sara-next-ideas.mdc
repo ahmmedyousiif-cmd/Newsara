@@ -1,0 +1,50 @@
+---
+description: After every completed Agent task, show three copy-ready SARA ideas and never implement them unless asked
+alwaysApply: true
+---
+
+# SARA — Next Development Ideas
+
+After an Agent task is fully finished and checked, append three new development ideas. Do this after every completed task, not only at the end of a chat. Do not show ideas while work is still in progress.
+
+Ask mode, a pure question, or a request that only asks for new ideas: show ideas only, and do not edit the project.
+
+## Three different ideas
+1. Student experience and interactive learning.
+2. Educational, technical, or design innovation.
+3. Platform, owner, admin, or future growth.
+
+Ideas may overlap in spirit, but they must not be the same feature rewritten.
+
+## Before suggesting
+- Look at what the project already does.
+- Skip features that already exist.
+- Do not repeat an idea already shown in this conversation, even with new wording.
+- Do not invent project details, services, or libraries that are not in the repo.
+
+## Each idea
+- A short attractive title.
+- One short sentence on the benefit.
+- One full prompt the user can copy into a new Agent.
+
+The prompt must stand alone, name the desired result, tell the agent to inspect the project first, keep unrelated behavior, follow the Iraqi curriculum and current SARA colors, avoid uninstalled packages, and verify after the change.
+
+Do not implement an idea unless the user pastes its prompt or explicitly asks for that idea.
+
+## Required ending
+
+SARA — NEXT DEVELOPMENT IDEAS
+
+1. [title]
+   [one-sentence benefit]
+   [full prompt in a copy block]
+
+2. [title]
+   [one-sentence benefit]
+   [full prompt in a copy block]
+
+3. [title]
+   [one-sentence benefit]
+   [full prompt in a copy block]
+
+Then one line: the user can ask for three new ideas, or ideas only for the student, technology, the owner, learning, or design.
