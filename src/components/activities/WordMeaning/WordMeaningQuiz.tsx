@@ -59,6 +59,12 @@ export function WordMeaningQuiz({
     interactionState === "TYPO" ||
     interactionState === "ERROR";
 
+  const speakEnglish = (pairId: string) => {
+    const english =
+      pairs.find((pair) => pair.pairId === pairId)?.en ?? item.promptEn;
+    void PremiumTTSManager.playWord(english);
+  };
+
   const options = useMemo(() => {
     if (item.mode !== "choice") return [];
     return shuffleCards([...item.options]);
@@ -209,8 +215,7 @@ export function WordMeaningQuiz({
                     disabled={locked}
                     onClick={() => {
                       if (locked) return;
-                      const word = options.find((option) => option.id === selectedId)?.text;
-                      if (word) PremiumTTSManager.playArabic(word);
+                      if (selectedId) speakEnglish(selectedId);
                       setSelectedId(null);
                     }}
                     className="animate-word-rise text-2xl font-extrabold text-black active:scale-95 dark:text-white"
@@ -238,7 +243,7 @@ export function WordMeaningQuiz({
                       disabled={locked || selected}
                       onClick={() => {
                         if (locked) return;
-                        PremiumTTSManager.playArabic(option.text);
+                        speakEnglish(option.id);
                         setSelectedId(option.id);
                       }}
                       className={`flex min-h-14 min-w-0 flex-1 touch-manipulation items-center justify-center rounded-2xl border-2 border-b-4 px-1 text-base font-extrabold leading-5 transition-[transform,background-color,border-color,opacity] duration-200 ease-out active:scale-95 disabled:cursor-not-allowed ${
@@ -273,7 +278,7 @@ export function WordMeaningQuiz({
                     disabled={locked}
                     onClick={() => {
                       if (locked) return;
-                      PremiumTTSManager.playArabic(option.text);
+                      speakEnglish(option.id);
                       setSelectedId((prev) =>
                         prev === option.id ? null : option.id,
                       );

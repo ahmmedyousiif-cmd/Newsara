@@ -49,7 +49,11 @@ function tokensOf(item: SentenceBuildItem): Token[] {
 }
 
 function spokenWord(text: string) {
-  return text.replace(/[.,!?]/g, "").trim();
+  return text.replace(/[.,!?()]/g, "").trim();
+}
+
+function promptParts(prompt: string) {
+  return prompt.split(/(\s+)/);
 }
 
 export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
@@ -282,9 +286,28 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
             >
               <SpeakerIcon large />
             </button>
-            <p className="pt-2 text-left text-xl font-extrabold leading-8 text-slate-900 dark:text-white">
-              {item.prompt}{" "}
-              <span className="text-base font-bold text-slate-500">({item.sentenceType})</span>
+            <p className="flex flex-wrap items-center pt-2 text-left text-xl font-extrabold leading-8 text-slate-900 dark:text-white">
+              {promptParts(item.prompt).map((part, partIndex) =>
+                part.trim() ? (
+                  <button
+                    key={`${item.id}-prompt-${partIndex}`}
+                    type="button"
+                    onClick={() =>
+                      speak(`prompt-${partIndex}`, spokenWord(part))
+                    }
+                    className={`inline-flex min-h-12 items-center rounded-xl px-1 active:scale-95 ${
+                      speaking === `prompt-${partIndex}` ? "bg-apricot/20" : ""
+                    }`}
+                  >
+                    {part}
+                  </button>
+                ) : (
+                  <span key={`${item.id}-space-${partIndex}`}>{part}</span>
+                ),
+              )}
+              <span className="text-base font-bold text-slate-500">
+                ({item.sentenceType})
+              </span>
             </p>
           </div>
 

@@ -88,8 +88,11 @@ export function MatchingPairsContainer({
   const handleCardClick = (item: MatchCard) => {
     if (interactionLocked) return;
 
-    if (item.type === "en") void PremiumTTSManager.playWord(item.text);
-    else PremiumTTSManager.playArabic(item.text);
+    const english =
+      item.type === "en"
+        ? item.text
+        : wordSet.pairs.find((pair) => pair.pairId === item.pairId)?.en;
+    if (english) void PremiumTTSManager.playWord(english);
 
     if (isFinished) return;
     if (matchedIds.includes(item.id)) return;
