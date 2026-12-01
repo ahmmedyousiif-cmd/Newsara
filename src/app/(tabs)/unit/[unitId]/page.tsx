@@ -1,36 +1,30 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { UnitJourneyView } from "@/components/journey/UnitJourneyView";
-import { UNITS, getUnitByNumber } from "@/lib/curriculum";
+import { UnitLessons } from "@/components/academic/UnitLessons";
+import { ACADEMIC_GRADES, getUnit } from "@/lib/academicCatalog";
 
 type UnitPageProps = {
   params: Promise<{ unitId: string }>;
 };
 
 export function generateStaticParams() {
-  return UNITS.map((unit) => ({ unitId: String(unit.number) }));
+  const ids = ACADEMIC_GRADES.flatMap((grade) => grade.units.map((unit) => unit.id));
+  return [...ids, "1"].map((unitId) => ({ unitId }));
 }
 
 async function UnitContent({ params }: UnitPageProps) {
   const { unitId } = await params;
-  const unitNumber = Number(unitId);
-  if (!Number.isInteger(unitNumber)) notFound();
-
-  const unit = getUnitByNumber(unitNumber);
-  if (!unit) notFound();
-
-  return <UnitJourneyView unit={unit} />;
+  const found = getUnit(unitId);
+  if (!found) notFound();
+  return <UnitLessons unit={found.unit} />;
 }
 
 export default function UnitPage({ params }: UnitPageProps) {
   return (
     <Suspense
       fallback={
-        <div
-          dir="rtl"
-          className="py-16 text-center text-sm font-semibold text-[#6F6887] dark:text-[#9CA3BD]"
-        >
-          جاري تحميل الوحدة…
+        <div dir="rtl" className="py-16 text-center text-sm font-bold text-muted">
+          جاري التحميل
         </div>
       }
     >

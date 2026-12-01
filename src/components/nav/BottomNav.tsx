@@ -13,12 +13,10 @@ const tabs = [
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
-  if (href === "/progress") {
-    return pathname === "/progress" || pathname.startsWith("/unit");
-  }
   if (href === "/lessons") {
-    return pathname === "/lessons";
+    return pathname === "/lessons" || pathname.startsWith("/unit");
   }
+  if (href === "/progress") return pathname === "/progress";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 

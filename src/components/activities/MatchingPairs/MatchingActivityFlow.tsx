@@ -12,6 +12,7 @@ import {
   vibrateMatchingComplete,
 } from "@/lib/sounds";
 import { buildLessonRounds } from "@/lib/lessonRounds";
+import { recordExerciseResult } from "@/lib/learningProgress";
 import { formatArabicDate } from "@/lib/rewardCopy";
 import { getActivitySets, type MatchingActivity, type MatchingPair } from "@/types/matching";
 import lessonsJson from "../../../../content/curriculum/lessons.json";
@@ -91,6 +92,15 @@ export function MatchingActivityFlow({ activity }: MatchingActivityFlowProps) {
 
   const isTransitioning = stage.length > 1;
   const showingReward = currentIndex >= rewardIndex && !isTransitioning;
+
+  useEffect(() => {
+    if (!showingReward) return;
+    recordExerciseResult({
+      exerciseId: activity.id,
+      correct: correctCount,
+      total: totalQuestions,
+    });
+  }, [activity.id, correctCount, showingReward, totalQuestions]);
 
   const lessonProgress = useMemo(() => {
     const total = Math.max(1, totalQuestions);

@@ -1,0 +1,69 @@
+{
+  "defaultGradeId": "intermediate-1",
+  "stages": [
+    {
+      "id": "primary",
+      "titleAr": "الابتدائية",
+      "titleEn": "Primary",
+      "grades": [
+        { "id": "primary-1", "titleAr": "الأول الابتدائي", "titleEn": "Primary 1" },
+        { "id": "primary-2", "titleAr": "الثاني الابتدائي", "titleEn": "Primary 2" },
+        { "id": "primary-3", "titleAr": "الثالث الابتدائي", "titleEn": "Primary 3" },
+        { "id": "primary-4", "titleAr": "الرابع الابتدائي", "titleEn": "Primary 4" },
+        { "id": "primary-5", "titleAr": "الخامس الابتدائي", "titleEn": "Primary 5" },
+        { "id": "primary-6", "titleAr": "السادس الابتدائي", "titleEn": "Primary 6" }
+      ]
+    },
+    {
+      "id": "intermediate",
+      "titleAr": "المتوسطة",
+      "titleEn": "Intermediate",
+      "grades": [
+        { "id": "intermediate-1", "titleAr": "الأول المتوسط", "titleEn": "First Intermediate" },
+        { "id": "intermediate-2", "titleAr": "الثاني المتوسط", "titleEn": "Second Intermediate" },
+        { "id": "intermediate-3", "titleAr": "الثالث المتوسط", "titleEn": "Third Intermediate" }
+      ]
+    },
+    {
+      "id": "preparatory",
+      "titleAr": "الإعدادية",
+      "titleEn": "Preparatory",
+      "grades": [
+        { "id": "preparatory-4", "titleAr": "الرابع الإعدادي", "titleEn": "Preparatory 4" },
+        { "id": "preparatory-5", "titleAr": "الخامس الإعدادي", "titleEn": "Preparatory 5" },
+        { "id": "preparatory-6", "titleAr": "السادس الإعدادي", "titleEn": "Preparatory 6" }
+      ]
+    }
+  ],
+  "grades": {
+    "intermediate-1": {
+      "units": [
+        {
+          "id": "intermediate-1-unit-1",
+          "number": 1,
+          "titleEn": "Unit 1",
+          "titleAr": "الوحدة الأولى",
+          "lessons": [
+            {
+              "id": "intermediate-1-u1-l1",
+              "number": 1,
+              "titleEn": "Lesson 1",
+              "titleAr": "الدرس الأول",
+              "topics": [
+                { "id": "topic-key-vocabulary", "exerciseId": "vocab-matching-easy" },
+                { "id": "topic-past-simple-affirmative", "exerciseId": "past-simple-affirmative" }
+              ]
+            },
+            { "id": "intermediate-1-u1-l2", "number": 2, "titleEn": "Lesson 2", "titleAr": "الدرس الثاني", "topics": [] },
+            { "id": "intermediate-1-u1-l3", "number": 3, "titleEn": "Lesson 3", "titleAr": "الدرس الثالث", "topics": [] },
+            { "id": "intermediate-1-u1-l4", "number": 4, "titleEn": "Lesson 4", "titleAr": "الدرس الرابع", "topics": [] },
+            { "id": "intermediate-1-u1-l5", "number": 5, "titleEn": "Lesson 5", "titleAr": "الدرس الخامس", "topics": [] },
+            { "id": "intermediate-1-u1-l6", "number": 6, "titleEn": "Lesson 6", "titleAr": "الدرس السادس", "topics": [] },
+            { "id": "intermediate-1-u1-l7", "number": 7, "titleEn": "Lesson 7", "titleAr": "الدرس السابع", "topics": [] },
+            { "id": "intermediate-1-u1-l8", "number": 8, "titleEn": "Lesson 8", "titleAr": "الدرس الثامن", "topics": [] }
+          ]
+        }
+      ]
+    }
+  }
+}

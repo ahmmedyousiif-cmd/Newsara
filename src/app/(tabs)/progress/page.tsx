@@ -1,6 +1,5 @@
-import { UnitJourneyView } from "@/components/journey/UnitJourneyView";
-import { UNITS } from "@/lib/curriculum";
+import { ProgressOverview } from "@/components/academic/ProgressOverview";
 
 export default function ProgressPage() {
-  return <UnitJourneyView unit={UNITS[0]!} />;
+  return <ProgressOverview />;
 }

@@ -11,6 +11,7 @@ import type { SentenceBuildActivity, SentenceBuildItem } from "@/types/sentenceB
 import { PremiumTTSManager } from "@/utils/PremiumTTSManager";
 import { LessonTopBar } from "@/components/activities/WordMeaning/LessonTopBar";
 import { ExerciseCompletionCard } from "./ExerciseCompletionCard";
+import { recordExerciseResult } from "@/lib/learningProgress";
 
 type Token = { id: string; text: string };
 
@@ -224,6 +225,15 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
     });
     return map;
   }, [bank, item]);
+
+  useEffect(() => {
+    if (!done) return;
+    recordExerciseResult({
+      exerciseId: activity.id,
+      correct: firstTryCorrect,
+      total: items.length,
+    });
+  }, [activity.id, done, firstTryCorrect, items.length]);
 
   if (done) {
     const total = items.length;
