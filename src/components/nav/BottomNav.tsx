@@ -2,17 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, Home, Settings } from "lucide-react";
 
 const tabs = [
-  { href: "/", label: "Home", icon: Home },
-  { href: "/progress", label: "Progress", icon: BarChart3 },
-  { href: "/settings", label: "Settings", icon: Settings },
+  { href: "/", label: "الرئيسية", icon: HomeIcon },
+  { href: "/lessons", label: "الدروس", icon: BookIcon },
+  { href: "/progress", label: "تقدمي", icon: ChartIcon },
+  { href: "/library", label: "مكتبتي", icon: LibraryIcon },
+  { href: "/settings", label: "الإعدادات", icon: GearIcon },
 ] as const;
 
 function isActive(pathname: string, href: string) {
-  if (href === "/") {
-    return pathname === "/" || pathname.startsWith("/unit") || pathname === "/lessons";
+  if (href === "/") return pathname === "/";
+  if (href === "/lessons") {
+    return pathname === "/lessons" || pathname.startsWith("/unit");
   }
   return pathname === href || pathname.startsWith(`${href}/`);
 }
@@ -22,87 +24,104 @@ export function BottomNav() {
 
   return (
     <nav
-      dir="ltr"
-      aria-label="Primary Navigation"
-      className="pointer-events-auto absolute inset-x-0 bottom-0 z-40 select-none"
+      dir="rtl"
+      aria-label="التنقل الرئيسي"
+      className="bottom-navigation pointer-events-auto absolute inset-x-0 bottom-0 z-40 border-t border-card-border bg-card select-none"
     >
-      {/* Wavy Dark Purple Bar with Metallic Gold Top Edge */}
-      <div className="relative w-full">
-        <svg
-          aria-hidden
-          viewBox="0 0 460 92"
-          preserveAspectRatio="none"
-          className="block h-[82px] w-full drop-shadow-[0_-6px_18px_rgba(43,10,89,0.22)]"
-        >
-          <defs>
-            <linearGradient id="navPurpleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#5D24AD" />
-              <stop offset="52%" stopColor="#411380" />
-              <stop offset="100%" stopColor="#2B095B" />
-            </linearGradient>
-            <linearGradient id="navGoldRim" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#C98D20" />
-              <stop offset="22%" stopColor="#FBE59E" />
-              <stop offset="50%" stopColor="#D89E2D" />
-              <stop offset="78%" stopColor="#FCE9AE" />
-              <stop offset="100%" stopColor="#C4861C" />
-            </linearGradient>
-          </defs>
-
-          <path
-            d="M0 16 C 72 0, 148 24, 230 20 C 312 16, 388 0, 460 16 L 460 92 L 0 92 Z"
-            fill="url(#navPurpleGrad)"
-          />
-          <path
-            d="M0 16 C 72 0, 148 24, 230 20 C 312 16, 388 0, 460 16"
-            fill="none"
-            stroke="url(#navGoldRim)"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-          />
-        </svg>
-
-        <ul className="absolute inset-x-0 bottom-0 top-3 flex items-center justify-around px-4 pb-[max(0.45rem,env(safe-area-inset-bottom))]">
-          {tabs.map((tab) => {
-            const active = isActive(pathname, tab.href);
-            const Icon = tab.icon;
-
-            return (
-              <li key={tab.href} className="flex-1">
-                <Link
-                  href={tab.href}
-                  prefetch
-                  className="relative flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-2 py-1 transition-transform duration-150 active:scale-95"
-                >
-                  <Icon
-                    className={`h-6 w-6 transition-colors ${
-                      active
-                        ? "fill-[#F7D36A]/25 text-[#F7D36A] drop-shadow-[0_0_8px_rgba(247,211,106,0.45)]"
-                        : "text-[#E4D7FA]"
-                    }`}
-                    strokeWidth={active ? 2.2 : 1.9}
-                  />
-                  <span
-                    className={`font-[family-name:var(--font-sara-sans),sans-serif] text-[12px] leading-tight tracking-tight ${
-                      active
-                        ? "font-bold text-[#F7D36A]"
-                        : "font-medium text-[#E4D7FA]"
-                    }`}
-                  >
-                    {tab.label}
-                  </span>
-                  {active ? (
-                    <span
-                      aria-hidden
-                      className="pointer-events-none absolute -bottom-1 h-1.5 w-14 rounded-full bg-[#F7D36A]/55 blur-[4px]"
-                    />
-                  ) : null}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      <ul className="flex items-stretch justify-between px-1.5 pt-1.5 pb-[max(0.35rem,env(safe-area-inset-bottom))]">
+        {tabs.map((tab) => {
+          const active = isActive(pathname, tab.href);
+          const Icon = tab.icon;
+          return (
+            <li key={tab.href} className="flex-1">
+              <Link
+                href={tab.href}
+                prefetch
+                className={`flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-1 text-[11px] font-medium leading-tight transition-colors duration-200 ${
+                  active
+                    ? "text-apricot-deep dark:text-apricot"
+                    : "text-muted"
+                }`}
+              >
+                <Icon active={active} />
+                <span>{tab.label}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </nav>
+  );
+}
+
+function HomeIcon({ active }: { active: boolean }) {
+  return (
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z"
+        stroke="currentColor"
+        strokeWidth={active ? 2 : 1.8}
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function BookIcon({ active }: { active: boolean }) {
+  return (
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M5 4.5h9.5A2.5 2.5 0 0 1 17 7v12.5H7.5A2.5 2.5 0 0 0 5 22V4.5Z"
+        stroke="currentColor"
+        strokeWidth={active ? 2 : 1.8}
+        strokeLinejoin="round"
+      />
+      <path
+        d="M17 7h2a2 2 0 0 1 2 2v10.5H17"
+        stroke="currentColor"
+        strokeWidth={active ? 2 : 1.8}
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ChartIcon({ active }: { active: boolean }) {
+  return (
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M5 19V10M12 19V5M19 19v-7"
+        stroke="currentColor"
+        strokeWidth={active ? 2 : 1.8}
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function LibraryIcon({ active }: { active: boolean }) {
+  return (
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M5 4h3v16H5V4Zm5.5 0h3v16h-3V4ZM16 6.5h3V20h-3V6.5Z"
+        stroke="currentColor"
+        strokeWidth={active ? 2 : 1.8}
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function GearIcon({ active }: { active: boolean }) {
+  return (
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth={active ? 2 : 1.8} />
+      <path
+        d="M12 3.5v2.2M12 18.3v2.2M4.9 7.1l1.6 1.5M17.5 15.4l1.6 1.5M3.5 12h2.2M18.3 12h2.2M4.9 16.9l1.6-1.5M17.5 8.6l1.6-1.5"
+        stroke="currentColor"
+        strokeWidth={active ? 2 : 1.8}
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }
