@@ -32,9 +32,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
 
-  if (!text || text.length > 80) {
+  if (!text || text.length > 240) {
     return NextResponse.json(
-      { error: "text is required (max 80 chars)" },
+      { error: "text is required (max 240 chars)" },
       { status: 400 },
     );
   }
