@@ -2,9 +2,11 @@ import catalogJson from "../../content/curriculum/catalog.json";
 import drinksJson from "../../content/activities/drinks-matching.json";
 import pastSimpleJson from "../../content/activities/past-simple-affirmative.json";
 import pastFormJson from "../../content/activities/choose-past-form.json";
+import comparativeJson from "../../content/activities/comparative-adjectives.json";
 import type { MatchingActivity } from "@/types/matching";
 import type { SentenceBuildActivity } from "@/types/sentenceBuild";
 import type { PastFormActivity } from "@/types/pastForm";
+import type { ComparativeActivity } from "@/types/comparative";
 
 export type AcademicExercise = {
   id: string;
@@ -84,6 +86,7 @@ const catalog = catalogJson as CatalogFile;
 const drinks = drinksJson as MatchingActivity;
 const pastSimple = pastSimpleJson as SentenceBuildActivity;
 const pastForm = pastFormJson as PastFormActivity;
+const comparative = comparativeJson as ComparativeActivity;
 
 const EXERCISES: Record<string, AcademicExercise> = {
   [drinks.id]: {
@@ -106,6 +109,13 @@ const EXERCISES: Record<string, AcademicExercise> = {
     titleAr: pastForm.titleAr,
     titleEn: pastForm.lessonName,
     summaryAr: "اختيار شكل الفعل الماضي",
+  },
+  [comparative.id]: {
+    id: comparative.id,
+    href: "/lesson/4",
+    titleAr: comparative.titleAr,
+    titleEn: comparative.lessonName,
+    summaryAr: "المقارنة بين اثنين",
   },
 };
 

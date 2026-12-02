@@ -8,23 +8,35 @@ import activityJson from "../../../../content/activities/drinks-matching.json";
 import { PastFormChoice } from "@/components/activities/PastForm/PastFormChoice";
 import type { PastFormActivity } from "@/types/pastForm";
 import pastFormJson from "../../../../content/activities/choose-past-form.json";
+import { ComparativeExercise } from "@/components/activities/Comparative/ComparativeExercise";
+import type { ComparativeActivity } from "@/types/comparative";
+import comparativeJson from "../../../../content/activities/comparative-adjectives.json";
 
 import pastSimpleJson from "../../../../content/activities/past-simple-affirmative.json";
 
 const activity = activityJson as MatchingActivity;
 const pastSimple = pastSimpleJson as SentenceBuildActivity;
 const pastForm = pastFormJson as PastFormActivity;
+const comparative = comparativeJson as ComparativeActivity;
 
 type LessonPageProps = {
   params: Promise<{ id: string }>;
 };
 
 export function generateStaticParams() {
-  return [{ id: "1" }, { id: "2" }, { id: "3" }];
+  return [{ id: "1" }, { id: "2" }, { id: "3" }, { id: "4" }];
 }
 
 async function LessonContent({ params }: LessonPageProps) {
   const { id } = await params;
+
+  if (id === "4") {
+    return (
+      <div className="relative flex min-h-dvh flex-1 flex-col overflow-hidden bg-cream-soft dark:bg-[#131F24]">
+        <ComparativeExercise activity={comparative} />
+      </div>
+    );
+  }
 
   if (id === "3") {
     return (

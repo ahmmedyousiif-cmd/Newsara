@@ -1,0 +1,275 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import { FeedbackSheet } from "@/components/activities/TranslateWord/FeedbackSheet";
+import { LessonTopBar } from "@/components/activities/WordMeaning/LessonTopBar";
+import { ExerciseCompletionCard } from "@/components/activities/SentenceBuild/ExerciseCompletionCard";
+import { encouragementForStep, formatArabicDate } from "@/lib/rewardCopy";
+import { recordExerciseResult } from "@/lib/learningProgress";
+import { playFinaleSound, playSuccessSound, playWrongSound, vibrateAnswerShift } from "@/lib/sounds";
+import { PremiumTTSManager } from "@/utils/PremiumTTSManager";
+import type { ComparativeActivity, ComparativePattern } from "@/types/comparative";
+
+export function ComparativeExercise({ activity }: { activity: ComparativeActivity }) {
+  const router = useRouter();
+  const items = activity.items;
+  const [started, setStarted] = useState(false);
+  const [index, setIndex] = useState(0);
+  const [built, setBuilt] = useState<string | null>(null);
+  const [shake, setShake] = useState(false);
+  const [feedback, setFeedback] = useState<"SUCCESS" | "ERROR" | null>(null);
+  const [speaking, setSpeaking] = useState(false);
+  const [done, setDone] = useState(false);
+  const [firstTryCorrect, setFirstTryCorrect] = useState(0);
+  const [date, setDate] = useState("");
+  const firstMarkedRef = useRef(false);
+  const sentenceTimer = useRef<number | null>(null);
+
+  const item = items[index];
+
+  useEffect(() => {
+    setDate(formatArabicDate());
+  }, []);
+
+  useEffect(() => {
+    if (sentenceTimer.current) window.clearTimeout(sentenceTimer.current);
+    setBuilt(null);
+    setShake(false);
+    setFeedback(null);
+    setSpeaking(false);
+    firstMarkedRef.current = false;
+    PremiumTTSManager.cancel();
+  }, [item?.id]);
+
+  useEffect(() => {
+    if (!done) return;
+    recordExerciseResult({
+      exerciseId: activity.id,
+      correct: firstTryCorrect,
+      total: items.length,
+    });
+  }, [activity.id, done, firstTryCorrect, items.length]);
+
+  const speak = (text: string) => {
+    setSpeaking(true);
+    window.setTimeout(() => setSpeaking(false), 900);
+    void PremiumTTSManager.playWord(text);
+  };
+
+  const apply = (choice: ComparativePattern) => {
+    if (!item || feedback || built) return;
+    const text = choice === "er" ? item.erText : item.moreText;
+    setBuilt(text);
+    const correct = choice === item.pattern;
+    if (!firstMarkedRef.current) {
+      firstMarkedRef.current = true;
+      if (correct) setFirstTryCorrect((count) => count + 1);
+    }
+    if (!correct) {
+      playWrongSound();
+      vibrateAnswerShift();
+      setShake(true);
+      setFeedback("ERROR");
+      window.setTimeout(() => setShake(false), 360);
+      return;
+    }
+    const spoken = item.spoken;
+    const last = index >= items.length - 1;
+    window.setTimeout(() => {
+      setFeedback("SUCCESS");
+      if (last) playFinaleSound();
+      else {
+        playSuccessSound();
+        vibrateAnswerShift();
+      }
+      if (sentenceTimer.current) window.clearTimeout(sentenceTimer.current);
+      sentenceTimer.current = window.setTimeout(() => speak(spoken), last ? 980 : 720);
+    }, 320);
+  };
+
+  const continueAfter = () => {
+    if (!feedback) return;
+    if (index >= items.length - 1) setDone(true);
+    else {
+      vibrateAnswerShift();
+      setIndex((current) => current + 1);
+    }
+  };
+
+  const retry = () => {
+    if (feedback !== "ERROR") return;
+    if (sentenceTimer.current) window.clearTimeout(sentenceTimer.current);
+    PremiumTTSManager.cancel();
+    setBuilt(null);
+    setShake(false);
+    setSpeaking(false);
+    setFeedback(null);
+  };
+
+  if (done) {
+    const total = items.length;
+    const percent = Math.round((firstTryCorrect / Math.max(1, total)) * 100);
+    const scoreOutOfTen = firstTryCorrect === total ? 10 : Math.round((firstTryCorrect / total) * 10);
+    return (
+      <ExerciseCompletionCard
+        lessonName={activity.lessonName}
+        completed={total}
+        total={total}
+        correctAnswers={firstTryCorrect}
+        scoreOutOfTen={scoreOutOfTen}
+        percent={percent}
+        date={date}
+        perfect={firstTryCorrect === total}
+        sentences={items.map((entry) => ({ en: entry.spoken, ar: entry.translationAr }))}
+        onRetry={() => {
+          setDone(false);
+          setStarted(true);
+          setIndex(0);
+          setFirstTryCorrect(0);
+          setDate(formatArabicDate());
+        }}
+        onHome={() => router.push("/")}
+      />
+    );
+  }
+
+  if (!started) {
+    return (
+      <div
+        dir="rtl"
+        className="mx-auto flex h-dvh min-h-dvh w-full max-w-md flex-col overflow-hidden bg-cream-soft px-4 py-5 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] dark:bg-[#131F24]"
+      >
+        <h1 className="text-center text-2xl font-extrabold text-foreground">موضوع جديد بلسن1</h1>
+        <p dir="ltr" className="mt-1 text-center text-sm font-extrabold text-amber">
+          Comparative Adjectives
+        </p>
+        <p className="mt-3 text-center text-sm font-bold text-muted">
+          للصفة القصيرة نضيف er، وللصفة الطويلة نضع more، ثم than.
+        </p>
+        <button
+          type="button"
+          onClick={() => setStarted(true)}
+          className="mt-5 flex min-h-12 w-full items-center justify-center rounded-2xl bg-apricot text-base font-extrabold text-white active:scale-95"
+        >
+          ابدأ التمرين
+        </button>
+      </div>
+    );
+  }
+
+  if (!item) return null;
+  const praise = encouragementForStep(index, items.length);
+  const shown = built ?? item.adjective;
+
+  return (
+    <div className="relative mx-auto flex h-dvh min-h-dvh w-full max-w-md flex-col overflow-hidden bg-cream-soft pb-4 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] select-none dark:bg-[#131F24]">
+      <LessonTopBar progress={Math.round(((index + 1) / items.length) * 100)} />
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={item.id}
+          className="flex min-h-0 flex-1 flex-col"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -14 }}
+          transition={{ duration: 0.28, ease: "easeOut" }}
+        >
+          <div
+            dir="ltr"
+            className={`mx-3 mt-4 rounded-2xl border border-[#EDD9BC] bg-[#FFFDF8] px-3 py-3 shadow-sm dark:border-white/10 dark:bg-white/5 ${
+              shake ? "animate-shake" : ""
+            }`}
+          >
+            <div className="flex items-start gap-1">
+              <button
+                type="button"
+                aria-label="استمع"
+                onClick={() =>
+                  speak(feedback === "SUCCESS" ? item.spoken : `${item.left}. ${item.adjective}. ${item.right}.`)
+                }
+                className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-apricot-deep active:scale-95 dark:text-apricot ${
+                  speaking ? "bg-apricot/20" : ""
+                }`}
+              >
+                <SpeakerIcon />
+              </button>
+              <div className="min-w-0 flex-1">
+                <div className="grid grid-cols-2 gap-2">
+                  <SideCard label={item.left} onHear={() => speak(item.left)} />
+                  <SideCard label={item.right} onHear={() => speak(item.right)} />
+                </div>
+                <p className="mt-3 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-lg font-extrabold leading-none text-slate-900 dark:text-white">
+                  <span>is</span>
+                  <motion.button
+                    key={shown}
+                    type="button"
+                    initial={{ scale: 0.86, opacity: 0.4 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.28, ease: "easeOut" }}
+                    onClick={() => speak(shown)}
+                    className="rounded-lg px-1 text-apricot-deep active:scale-95 dark:text-apricot"
+                  >
+                    {shown}
+                  </motion.button>
+                  <span>than</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div dir="ltr" className="mt-3 grid shrink-0 grid-cols-2 gap-2 px-3">
+            <button
+              type="button"
+              disabled={Boolean(feedback || built)}
+              onClick={() => apply("er")}
+              className="flex min-h-12 items-center justify-center rounded-2xl border-2 border-b-4 border-[#EDD9BC] bg-card text-lg font-extrabold text-black active:scale-95 disabled:opacity-70 dark:border-white/10 dark:text-white"
+            >
+              + er
+            </button>
+            <button
+              type="button"
+              disabled={Boolean(feedback || built)}
+              onClick={() => apply("more")}
+              className="flex min-h-12 items-center justify-center rounded-2xl border-2 border-b-4 border-[#EDD9BC] bg-card text-lg font-extrabold text-black active:scale-95 disabled:opacity-70 dark:border-white/10 dark:text-white"
+            >
+              more
+            </button>
+          </div>
+        </motion.div>
+      </AnimatePresence>
+      {feedback ? (
+        <FeedbackSheet
+          state={feedback}
+          correctAnswer={item.spoken}
+          title={feedback === "SUCCESS" ? praise.title : undefined}
+          subtitle={feedback === "SUCCESS" ? praise.subtitle : undefined}
+          translation={feedback === "SUCCESS" ? item.translationAr : undefined}
+          onRetry={feedback === "ERROR" ? retry : undefined}
+          onContinue={continueAfter}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+function SideCard({ label, onHear }: { label: string; onHear: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onHear}
+      className="flex min-h-14 items-center justify-center rounded-2xl border border-card-border bg-card px-2 text-center text-base font-extrabold leading-tight text-foreground active:scale-95"
+    >
+      {label}
+    </button>
+  );
+}
+
+function SpeakerIcon() {
+  return (
+    <svg width={30} height={30} viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path d="M4 10v4h3l5 4V6L7 10H4z" fill="currentColor" />
+      <path d="M16.5 8.5a5 5 0 010 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}

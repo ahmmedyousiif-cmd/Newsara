@@ -1,0 +1,51 @@
+{
+  "id": "comparative-adjectives",
+  "lessonName": "Comparative Adjectives",
+  "titleAr": "موضوع جديد بلسن1",
+  "items": [
+    {
+      "id": "cmp-tall",
+      "left": "Ali",
+      "right": "Omar",
+      "adjective": "tall",
+      "pattern": "er",
+      "erText": "taller",
+      "moreText": "more tall",
+      "spoken": "Ali is taller than Omar.",
+      "translationAr": "علي أطول من عمر."
+    },
+    {
+      "id": "cmp-fast",
+      "left": "A car",
+      "right": "a bicycle",
+      "adjective": "fast",
+      "pattern": "er",
+      "erText": "faster",
+      "moreText": "more fast",
+      "spoken": "A car is faster than a bicycle.",
+      "translationAr": "السيارة أسرع من الدراجة."
+    },
+    {
+      "id": "cmp-big",
+      "left": "An elephant",
+      "right": "a horse",
+      "adjective": "big",
+      "pattern": "er",
+      "erText": "bigger",
+      "moreText": "more big",
+      "spoken": "An elephant is bigger than a horse.",
+      "translationAr": "الفيل أكبر من الحصان."
+    },
+    {
+      "id": "cmp-interesting",
+      "left": "This book",
+      "right": "that book",
+      "adjective": "interesting",
+      "pattern": "more",
+      "erText": "interestinger",
+      "moreText": "more interesting",
+      "spoken": "This book is more interesting than that book.",
+      "translationAr": "هذا الكتاب أكثر تشويقاً من ذلك الكتاب."
+    }
+  ]
+}
