@@ -289,7 +289,7 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
               index > 0 ? "animate-question-shift" : ""
             }`}
           >
-            <div className="flex items-start">
+            <div className="flex flex-wrap items-center">
               <button
                 type="button"
                 data-review="listen"
@@ -302,27 +302,25 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
               >
                 <SpeakerIcon large />
               </button>
-              <div className="flex min-w-0 flex-1 flex-wrap items-center">
-                {promptParts(item.prompt).map((part, partIndex) =>
-                  part.trim() ? (
-                    <button
-                      key={`${item.id}-prompt-${partIndex}`}
-                      type="button"
-                      dir="ltr"
-                      onClick={() =>
-                        speak(`prompt-${partIndex}`, spokenWord(part))
-                      }
-                      className={`inline-flex min-h-12 items-center rounded-xl px-1 text-xl font-extrabold leading-none text-slate-900 active:scale-95 dark:text-white ${
-                        speaking === `prompt-${partIndex}` ? "bg-apricot/20" : ""
-                      }`}
-                    >
-                      {part}
-                    </button>
-                  ) : null,
-                )}
-              </div>
+              {promptParts(item.prompt).map((part, partIndex) =>
+                part.trim() ? (
+                  <button
+                    key={`${item.id}-prompt-${partIndex}`}
+                    type="button"
+                    dir="ltr"
+                    onClick={() =>
+                      speak(`prompt-${partIndex}`, spokenWord(part))
+                    }
+                    className={`inline-flex min-h-12 items-center rounded-xl px-1 text-xl font-extrabold leading-none text-slate-900 active:scale-95 dark:text-white ${
+                      speaking === `prompt-${partIndex}` ? "bg-apricot/20" : ""
+                    }`}
+                  >
+                    {part}
+                  </button>
+                ) : null,
+              )}
             </div>
-            <p className="ps-12 text-base font-bold leading-5 text-slate-500">
+            <p className="text-base font-bold leading-5 text-slate-500">
               ({item.sentenceType})
             </p>
           </div>
