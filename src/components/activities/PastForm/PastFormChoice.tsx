@@ -322,7 +322,7 @@ export function PastFormChoice({ activity }: { activity: PastFormActivity }) {
                             <span
                               key={`${item.id}-blank`}
                               data-review="blank"
-                              className="mx-1 inline-flex min-h-12 min-w-12 items-center justify-center"
+                              className="mx-1 inline-flex items-center"
                             >
                               {selected ? (
                                 <ChoiceTile
@@ -430,13 +430,19 @@ function ChoiceTile({
       layoutId={token.id}
       transition={chipMotion}
       animate={{
-        backgroundColor: placed ? palette.placed : palette.bank,
-        borderColor: speaking ? "#f0a05a" : placed ? palette.placedBorder : palette.bankBorder,
+        backgroundColor: placed ? "rgba(0,0,0,0)" : palette.bank,
+        borderColor: placed ? "rgba(0,0,0,0)" : speaking ? "#f0a05a" : palette.bankBorder,
       }}
       onClick={onSelect}
       dir="ltr"
       aria-label={token.text}
-      className="inline-flex min-h-12 min-w-12 touch-manipulation items-center justify-center rounded-2xl border-2 border-b-4 px-3 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] text-lg font-extrabold leading-none text-black shadow-sm active:scale-95 dark:text-white"
+      className={
+        placed
+          ? `inline-flex items-center whitespace-nowrap border-0 bg-transparent px-px py-0 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] text-lg font-extrabold leading-none text-slate-900 shadow-none active:scale-95 dark:text-white ${
+              speaking ? "rounded-lg bg-apricot/20" : ""
+            }`
+          : "inline-flex min-h-12 min-w-12 touch-manipulation items-center justify-center rounded-2xl border-2 border-b-4 px-3 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] text-lg font-extrabold leading-none text-black shadow-sm active:scale-95 dark:text-white"
+      }
     >
       {token.text}
     </motion.button>
