@@ -5,7 +5,7 @@ import Link from "next/link";
 import {
   ACADEMIC_STAGES,
   exercisesIn,
-  findTopic,
+  findTopicPlace,
   getGrade,
 } from "@/lib/academicCatalog";
 import { completionRatio, exerciseRecords, lastTopicId } from "@/lib/learningProgress";
@@ -26,7 +26,7 @@ export function AcademicHome() {
   const progress = ready
     ? completionRatio(exerciseIds)
     : { done: 0, total: exerciseIds.length, percent: 0 };
-  const lastTopic = ready ? findTopic(lastTopicId() ?? "") : null;
+  const resume = ready ? findTopicPlace(lastTopicId() ?? "") : null;
 
   return (
     <div dir="rtl" className="flex flex-col gap-5 px-4 pt-6 pb-4">
@@ -77,16 +77,21 @@ export function AcademicHome() {
         ) : null}
       </div>
 
-      {lastTopic ? (
+      {resume ? (
         <Link
-          href={lastTopic.exercise.href}
+          href={`/unit/${resume.unit.id}/lesson/${resume.lesson.number}`}
           className="block min-h-12 rounded-2xl border border-amber bg-card px-4 py-4 shadow-sm active:scale-[0.98]"
         >
-          <span className="block text-xs font-bold text-amber">آخر موضوع</span>
-          <span dir="ltr" className="mt-1 block text-start text-base font-extrabold text-foreground">
-            {lastTopic.titleEn}
+          <span className="block text-xs font-bold text-amber">متابعة التعلم</span>
+          <span className="mt-1 block text-base font-extrabold text-foreground">
+            {resume.lesson.titleAr}
           </span>
-          <span className="mt-1 block text-sm font-bold text-muted">{lastTopic.titleAr}</span>
+          <span dir="ltr" className="mt-1 block text-start text-sm font-bold text-muted">
+            {resume.lesson.titleEn}
+          </span>
+          <span className="mt-1 block text-xs font-bold text-muted">
+            ثم الدروس التي بعدها في {resume.unit.titleAr}
+          </span>
         </Link>
       ) : null}
 

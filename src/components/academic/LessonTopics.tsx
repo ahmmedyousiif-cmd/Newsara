@@ -12,6 +12,8 @@ export function LessonTopics({
   unit: AcademicUnit;
   lesson: AcademicLesson;
 }) {
+  const laterLessons = unit.lessons.filter((item) => item.number > lesson.number);
+
   return (
     <div dir="rtl" className="flex flex-col gap-3 px-4 pt-3 pb-4">
       <Link
@@ -49,6 +51,35 @@ export function LessonTopics({
           ))}
         </ul>
       )}
+      {laterLessons.length > 0 ? (
+        <section className="mt-2 flex flex-col gap-2">
+          <h2 className="text-sm font-extrabold text-foreground">الدروس التالية</h2>
+          <ol className="flex flex-col gap-2">
+            {laterLessons.map((nextLesson) => (
+              <li key={nextLesson.id}>
+                <Link
+                  href={`/unit/${unit.id}/lesson/${nextLesson.number}`}
+                  className="flex min-h-14 items-center justify-between rounded-2xl border border-card-border bg-card px-4 py-3 shadow-sm active:scale-[0.98]"
+                >
+                  <span>
+                    <span dir="ltr" className="block text-start text-xs font-extrabold text-amber">
+                      {nextLesson.titleEn}
+                    </span>
+                    <span className="block text-base font-extrabold text-foreground">
+                      {nextLesson.titleAr}
+                    </span>
+                  </span>
+                  <span className="text-xs font-bold text-muted">
+                    {nextLesson.topics.length > 0
+                      ? `${nextLesson.topics.length} موضوعات`
+                      : "بلا موضوعات"}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
     </div>
   );
 }

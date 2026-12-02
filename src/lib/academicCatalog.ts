@@ -199,14 +199,35 @@ export function exercisesIn(grade: AcademicGrade): AcademicExercise[] {
   );
 }
 
-export function findTopic(topicId: string): AcademicTopic | null {
+export type TopicPlace = {
+  grade: AcademicGrade;
+  unit: AcademicUnit;
+  lesson: AcademicLesson;
+  topic: AcademicTopic;
+  laterLessons: AcademicLesson[];
+};
+
+export function findTopicPlace(topicId: string): TopicPlace | null {
   for (const grade of ACADEMIC_GRADES) {
     for (const unit of grade.units) {
-      for (const lesson of unit.lessons) {
+      for (let index = 0; index < unit.lessons.length; index += 1) {
+        const lesson = unit.lessons[index]!;
         const topic = lesson.topics.find((item) => item.id === topicId);
-        if (topic) return topic;
+        if (topic) {
+          return {
+            grade,
+            unit,
+            lesson,
+            topic,
+            laterLessons: unit.lessons.slice(index + 1),
+          };
+        }
       }
     }
   }
   return null;
+}
+
+export function findTopic(topicId: string): AcademicTopic | null {
+  return findTopicPlace(topicId)?.topic ?? null;
 }
