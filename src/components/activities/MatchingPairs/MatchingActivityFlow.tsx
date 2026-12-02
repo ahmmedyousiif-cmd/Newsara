@@ -7,8 +7,8 @@ import { WordMeaningQuiz } from "@/components/activities/WordMeaning/WordMeaning
 import { RewardScreen } from "@/components/reward/RewardScreen";
 import {
   playCompleteSound,
-  playContinueRoundSound,
   playFinaleSound,
+  playSuccessSound,
   vibrateMatchingComplete,
 } from "@/lib/sounds";
 import { buildLessonRounds } from "@/lib/lessonRounds";
@@ -154,7 +154,7 @@ export function MatchingActivityFlow({ activity }: MatchingActivityFlowProps) {
       setOutgoingExiting(false);
       setIncomingActive(false);
 
-      if (sound === "continue") playContinueRoundSound();
+      if (sound === "continue") playSuccessSound();
       else if (sound === "complete") playCompleteSound();
 
       requestAnimationFrame(() => {
@@ -194,7 +194,7 @@ export function MatchingActivityFlow({ activity }: MatchingActivityFlowProps) {
       return;
     }
 
-    // Matching set 1 → set 2: motivational continue cue + haptic
+    // Matching set 1 → set 2: the answer sound from the sounds folder.
     slideTo(currentIndex + 1, "continue");
   }, [
     currentIndex,
