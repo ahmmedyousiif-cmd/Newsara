@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { FeedbackSheet } from "@/components/activities/TranslateWord/FeedbackSheet";
+import { LessonIntro } from "@/components/activities/LessonIntro";
 import { LessonTopBar } from "@/components/activities/WordMeaning/LessonTopBar";
 import { ExerciseCompletionCard } from "@/components/activities/SentenceBuild/ExerciseCompletionCard";
 import { encouragementForStep, formatArabicDate } from "@/lib/rewardCopy";
@@ -20,6 +21,7 @@ const chipMotion = {
 export function PronounMirror({ activity }: { activity: PronounActivity }) {
   const router = useRouter();
   const items = activity.items;
+  const [started, setStarted] = useState(false);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<"SUCCESS" | "ERROR" | null>(null);
@@ -123,6 +125,7 @@ export function PronounMirror({ activity }: { activity: PronounActivity }) {
         sentences={items.map((entry) => ({ en: entry.spoken, ar: entry.translationAr }))}
         onRetry={() => {
           setDone(false);
+          setStarted(true);
           setIndex(0);
           setFirstTryCorrect(0);
           setDate(formatArabicDate());
@@ -133,6 +136,35 @@ export function PronounMirror({ activity }: { activity: PronounActivity }) {
   }
 
   if (!item) return null;
+
+  if (!started) {
+    return (
+      <LessonIntro
+        titleAr="الضمائر"
+        titleEn="Pronouns"
+        onStart={() => setStarted(true)}
+        cards={[
+          {
+            step: "١. الفكرة",
+            title: "لماذا نستخدم الضمير؟",
+            body: "الضمير يحل محل الاسم، حتى لا نكرر الاسم في الجملة التي بعدها.",
+          },
+          {
+            step: "٢. القاعدة",
+            title: "ثلاثة ضمائر",
+            body: "إذا كان الاسم ولداً أو رجلاً نقول He.\nإذا كان بنتاً أو امرأة نقول She.\nإذا كان شيئاً، مثل الكتاب، نقول It.",
+          },
+          {
+            step: "٣. مثال",
+            title: "انظر ثم بدّل",
+            body: "Ali اسم ولد، لذلك نضع He مكانه.",
+            example: "Ali is a boy.  →  He is a boy.",
+          },
+        ]}
+      />
+    );
+  }
+
   const praise = encouragementForStep(index, items.length);
 
   return (
@@ -195,7 +227,9 @@ export function PronounMirror({ activity }: { activity: PronounActivity }) {
             <div dir="ltr" className={choiceGridClass(activity.mirrors.length)}>
               {activity.mirrors.map((mirror) =>
                 picked === mirror ? (
-                  <span key={mirror} aria-hidden className="min-h-12 w-full" />
+                  <span key={mirror} aria-hidden className="inline-flex min-h-12 items-center px-4 text-lg font-extrabold opacity-0">
+                    {mirror}
+                  </span>
                 ) : (
                   <MirrorChip
                     key={mirror}
@@ -257,7 +291,7 @@ function MirrorChip({
       className={
         placed
           ? "inline-flex items-center bg-transparent px-1 text-lg font-extrabold leading-none text-apricot-deep shadow-none active:scale-95 dark:text-apricot"
-          : `flex h-full min-h-12 w-full items-center justify-center rounded-2xl border-2 border-b-4 border-[#EDD9BC] bg-card px-3 text-center text-lg font-extrabold text-black active:scale-95 disabled:opacity-70 dark:border-white/10 dark:text-white ${className}`
+          : `inline-flex min-h-12 min-w-12 w-auto items-center justify-center rounded-2xl border-2 border-b-4 border-[#EDD9BC] bg-card px-4 text-center text-lg font-extrabold whitespace-nowrap text-black active:scale-95 disabled:opacity-70 dark:border-white/10 dark:text-white ${className}`
       }
     >
       {label}

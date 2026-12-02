@@ -415,7 +415,13 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
                 const taken = selectedIds.includes(token.id);
                 if (taken) {
                   return (
-                    <span key={token.id} aria-hidden className="block min-h-12 w-full" />
+                    <span
+                      key={token.id}
+                      aria-hidden
+                      className="inline-flex min-h-12 items-center px-4 text-lg font-extrabold opacity-0"
+                    >
+                      {token.text}
+                    </span>
                   );
                 }
                 return (
@@ -484,7 +490,9 @@ function WordTile({
       dir="ltr"
       aria-label={token.text}
       className={`${
-        placed ? "inline-flex min-h-12 w-auto px-3" : "flex h-full min-h-12 w-full px-2 text-center"
+        placed
+          ? "inline-flex min-h-12 w-auto px-3"
+          : "inline-flex min-h-12 min-w-12 w-auto whitespace-nowrap px-4"
       } touch-manipulation items-center justify-center rounded-2xl border-2 border-b-4 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] text-lg font-extrabold leading-tight text-black shadow-sm active:scale-95 dark:text-white`}
     >
       {token.text}

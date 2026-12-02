@@ -244,7 +244,9 @@ export function ComparativeExercise({ activity }: { activity: ComparativeActivit
                 return (
                   <div key={pattern} className="min-w-0">
                     {taken ? (
-                      <span aria-hidden className="block min-h-12 w-full" />
+                      <span aria-hidden className="inline-flex min-h-12 items-center px-4 text-lg font-extrabold opacity-0">
+                        {pattern === "er" ? "+ er" : "more"}
+                      </span>
                     ) : (
                       <PatternChip
                         id={`${item.id}-${pattern}`}
@@ -300,7 +302,7 @@ function PatternChip({
       className={
         placed
           ? "inline-flex items-center whitespace-nowrap bg-transparent px-0.5 text-lg font-extrabold leading-none text-apricot-deep shadow-none active:scale-95 dark:text-apricot"
-          : "flex h-full min-h-12 w-full items-center justify-center rounded-2xl border-2 border-b-4 border-[#EDD9BC] bg-card px-3 text-center text-lg font-extrabold text-black active:scale-95 disabled:opacity-70 dark:border-white/10 dark:text-white"
+          : "inline-flex min-h-12 min-w-12 w-auto items-center justify-center whitespace-nowrap rounded-2xl border-2 border-b-4 border-[#EDD9BC] bg-card px-4 text-center text-lg font-extrabold text-black active:scale-95 disabled:opacity-70 dark:border-white/10 dark:text-white"
       }
     >
       {label}

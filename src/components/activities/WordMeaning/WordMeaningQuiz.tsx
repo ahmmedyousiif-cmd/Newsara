@@ -263,7 +263,7 @@ export function WordMeaningQuiz({
                         speakEnglish(option.id);
                         setSelectedId(option.id);
                       }}
-                      className={`flex h-full min-h-14 w-full touch-manipulation items-center justify-center rounded-2xl border-2 border-b-4 px-2 text-center text-base font-extrabold leading-5 transition-[transform,background-color,border-color,opacity] duration-200 ease-out active:scale-95 disabled:cursor-not-allowed ${
+                      className={`inline-flex min-h-12 min-w-12 w-auto touch-manipulation items-center justify-center whitespace-nowrap rounded-2xl border-2 border-b-4 px-4 text-center text-base font-extrabold leading-5 transition-[transform,background-color,border-color,opacity] duration-200 ease-out active:scale-95 disabled:cursor-not-allowed ${
                         selected
                           ? "border-dashed border-[#EDD9BC] bg-transparent text-transparent shadow-none dark:border-white/15"
                           : "border-card-border bg-card text-black dark:text-white"
@@ -300,7 +300,7 @@ export function WordMeaningQuiz({
                         prev === option.id ? null : option.id,
                       );
                     }}
-                    className={`flex h-full min-h-14 w-full touch-manipulation items-center justify-center rounded-2xl border-2 border-b-4 px-2 text-center text-lg font-extrabold leading-tight transition-[transform,background-color,border-color,box-shadow] duration-150 ease-out active:scale-[0.98] disabled:cursor-not-allowed ${
+                    className={`inline-flex min-h-12 min-w-12 w-auto touch-manipulation items-center justify-center whitespace-nowrap rounded-2xl border-2 border-b-4 px-4 text-center text-lg font-extrabold leading-tight transition-[transform,background-color,border-color,box-shadow] duration-150 ease-out active:scale-[0.98] disabled:cursor-not-allowed ${
                       selected
                         ? "border-[#1CB0F6] bg-[#DDF4FF] text-black shadow-[0_0_0_2px_rgba(28,176,246,0.28)] dark:border-[#1CB0F6] dark:bg-[#1A3A4A] dark:text-white"
                         : "border-card-border bg-card text-black hover:border-apricot/60 dark:text-white dark:hover:bg-[#25373F]"

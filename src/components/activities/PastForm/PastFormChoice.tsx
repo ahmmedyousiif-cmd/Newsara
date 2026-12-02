@@ -370,7 +370,9 @@ export function PastFormChoice({ activity }: { activity: PastFormActivity }) {
                 return (
                   <div key={token.id} className="min-w-0">
                     {taken ? (
-                      <span aria-hidden className="block min-h-12 w-full" />
+                      <span aria-hidden className="inline-flex min-h-12 items-center px-4 text-lg font-extrabold opacity-0">
+                        {token.text}
+                      </span>
                     ) : (
                       <ChoiceTile
                         token={token}
@@ -408,14 +410,12 @@ export function PastFormChoice({ activity }: { activity: PastFormActivity }) {
 function ChoiceTile({
   token,
   placed,
-  wide = false,
   palette,
   speaking,
   onSelect,
 }: {
   token: Token;
   placed: boolean;
-  wide?: boolean;
   palette: (typeof chipColors)[keyof typeof chipColors];
   speaking: boolean;
   onSelect: () => void;
@@ -440,9 +440,7 @@ function ChoiceTile({
           ? `inline-flex items-center whitespace-nowrap border-0 bg-transparent px-px py-0 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] text-lg font-extrabold leading-none text-slate-900 shadow-none active:scale-95 dark:text-white ${
               speaking ? "rounded-lg bg-apricot/20" : ""
             }`
-          : `flex h-full min-h-12 w-full touch-manipulation items-center justify-center rounded-2xl border-2 border-b-4 px-2 text-center font-[family-name:var(--font-cairo-family),Cairo,sans-serif] text-lg font-extrabold leading-tight text-black shadow-sm active:scale-95 dark:text-white ${
-              wide ? "min-w-0" : ""
-            }`
+          : "inline-flex min-h-12 min-w-12 w-auto touch-manipulation items-center justify-center whitespace-nowrap rounded-2xl border-2 border-b-4 px-4 text-center font-[family-name:var(--font-cairo-family),Cairo,sans-serif] text-lg font-extrabold leading-tight text-black shadow-sm active:scale-95 dark:text-white"
       }
     >
       {token.text}

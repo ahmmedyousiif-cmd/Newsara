@@ -29,27 +29,29 @@ export function LessonIntro({
           {titleEn}
         </p>
       </header>
-      <div className="flex min-h-0 flex-1 flex-col justify-evenly gap-3 py-3">
-        {cards.map((card) => (
-          <article
-            key={card.step}
-            className="rounded-2xl border border-card-border bg-card px-4 py-3 shadow-sm"
-          >
-            <p className="text-xs font-extrabold text-amber">{card.step}</p>
-            <h2 className="mt-1 text-base font-extrabold text-foreground">{card.title}</h2>
-            <p className="mt-1 whitespace-pre-line text-sm font-bold leading-6 text-foreground">{card.body}</p>
-            {card.example ? (
-              <p dir="ltr" className="mt-2 text-start text-lg font-extrabold leading-snug text-apricot-deep">
-                {card.example}
-              </p>
-            ) : null}
-          </article>
-        ))}
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain py-3">
+        <div className="flex flex-col gap-3">
+          {cards.map((card) => (
+            <article
+              key={card.step}
+              className="rounded-2xl border border-card-border bg-card px-4 py-3 shadow-sm"
+            >
+              <p className="text-xs font-extrabold text-amber">{card.step}</p>
+              <h2 className="mt-1 text-base font-extrabold text-foreground">{card.title}</h2>
+              <p className="mt-1 whitespace-pre-line text-sm font-bold leading-6 text-foreground">{card.body}</p>
+              {card.example ? (
+                <p dir="ltr" className="mt-2 text-start text-lg font-extrabold leading-snug text-apricot-deep">
+                  {card.example}
+                </p>
+              ) : null}
+            </article>
+          ))}
+        </div>
       </div>
       <button
         type="button"
         onClick={onStart}
-        className="mt-2 flex min-h-12 w-full shrink-0 items-center justify-center rounded-2xl bg-apricot text-base font-extrabold text-white active:scale-95"
+        className="mt-2 flex min-h-12 w-full shrink-0 items-center justify-center rounded-2xl bg-apricot text-base font-extrabold text-white shadow-sm active:scale-95"
       >
         ابدأ التمرين
       </button>
