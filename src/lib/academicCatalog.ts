@@ -1,8 +1,10 @@
 import catalogJson from "../../content/curriculum/catalog.json";
 import drinksJson from "../../content/activities/drinks-matching.json";
 import pastSimpleJson from "../../content/activities/past-simple-affirmative.json";
+import pastFormJson from "../../content/activities/choose-past-form.json";
 import type { MatchingActivity } from "@/types/matching";
 import type { SentenceBuildActivity } from "@/types/sentenceBuild";
+import type { PastFormActivity } from "@/types/pastForm";
 
 export type AcademicExercise = {
   id: string;
@@ -81,6 +83,7 @@ type CatalogFile = {
 const catalog = catalogJson as CatalogFile;
 const drinks = drinksJson as MatchingActivity;
 const pastSimple = pastSimpleJson as SentenceBuildActivity;
+const pastForm = pastFormJson as PastFormActivity;
 
 const EXERCISES: Record<string, AcademicExercise> = {
   [drinks.id]: {
@@ -96,6 +99,13 @@ const EXERCISES: Record<string, AcademicExercise> = {
     titleAr: "بناء جمل الماضي البسيط",
     titleEn: pastSimple.lessonName,
     summaryAr: pastSimple.lessonName,
+  },
+  [pastForm.id]: {
+    id: pastForm.id,
+    href: "/lesson/3",
+    titleAr: pastForm.titleAr,
+    titleEn: pastForm.lessonName,
+    summaryAr: "اختيار شكل الفعل الماضي",
   },
 };
 

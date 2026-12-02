@@ -5,21 +5,34 @@ import { PastSimpleExercise } from "@/components/activities/SentenceBuild/PastSi
 import type { MatchingActivity } from "@/types/matching";
 import type { SentenceBuildActivity } from "@/types/sentenceBuild";
 import activityJson from "../../../../content/activities/drinks-matching.json";
+import { PastFormChoice } from "@/components/activities/PastForm/PastFormChoice";
+import type { PastFormActivity } from "@/types/pastForm";
+import pastFormJson from "../../../../content/activities/choose-past-form.json";
+
 import pastSimpleJson from "../../../../content/activities/past-simple-affirmative.json";
 
 const activity = activityJson as MatchingActivity;
 const pastSimple = pastSimpleJson as SentenceBuildActivity;
+const pastForm = pastFormJson as PastFormActivity;
 
 type LessonPageProps = {
   params: Promise<{ id: string }>;
 };
 
 export function generateStaticParams() {
-  return [{ id: "1" }, { id: "2" }];
+  return [{ id: "1" }, { id: "2" }, { id: "3" }];
 }
 
 async function LessonContent({ params }: LessonPageProps) {
   const { id } = await params;
+
+  if (id === "3") {
+    return (
+      <div className="relative flex min-h-dvh flex-1 flex-col overflow-hidden bg-cream-soft dark:bg-[#131F24]">
+        <PastFormChoice activity={pastForm} />
+      </div>
+    );
+  }
 
   if (id === "2") {
     return (

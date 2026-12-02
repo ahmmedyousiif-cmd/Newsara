@@ -51,7 +51,8 @@
               "titleAr": "الدرس الأول",
               "topics": [
                 { "id": "topic-key-vocabulary", "exerciseId": "vocab-matching-easy" },
-                { "id": "topic-past-simple-affirmative", "exerciseId": "past-simple-affirmative" }
+                { "id": "topic-past-simple-affirmative", "exerciseId": "past-simple-affirmative" },
+                { "id": "topic-choose-past-form", "exerciseId": "choose-past-form" }
               ]
             },
             { "id": "intermediate-1-u1-l2", "number": 2, "titleEn": "Lesson 2", "titleAr": "الدرس الثاني", "topics": [] },

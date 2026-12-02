@@ -1,0 +1,34 @@
+{
+  "id": "choose-past-form",
+  "lessonName": "Choose the Past Form",
+  "titleAr": "اختيار شكل الفعل",
+  "items": [
+    {
+      "id": "cpf-visit",
+      "before": "Yesterday, I",
+      "after": "my grandmother.",
+      "options": ["visit", "visited", "visiting"],
+      "correct": "visited",
+      "spoken": "Yesterday, I visited my grandmother.",
+      "translationAr": "أمس، زرتُ جدتي."
+    },
+    {
+      "id": "cpf-watch",
+      "before": "Last night, she",
+      "after": "a movie.",
+      "options": ["watch", "watched", "watching"],
+      "correct": "watched",
+      "spoken": "Last night, she watched a movie.",
+      "translationAr": "الليلة الماضية، شاهدت فيلماً."
+    },
+    {
+      "id": "cpf-play",
+      "before": "Two days ago, they",
+      "after": "football.",
+      "options": ["play", "played", "playing"],
+      "correct": "played",
+      "spoken": "Two days ago, they played football.",
+      "translationAr": "قبل يومين، لعبوا كرة القدم."
+    }
+  ]
+}
