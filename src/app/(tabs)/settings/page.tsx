@@ -13,13 +13,13 @@ export default function SettingsPage() {
   return (
     <div dir="rtl" className="flex flex-col gap-8 px-4 pt-5">
       <header>
-        <h1 className="text-2xl font-extrabold text-black dark:text-white">
+        <h1 className="text-2xl font-extrabold text-foreground">
           الإعدادات
         </h1>
       </header>
 
       <section className="rounded-2xl border border-card-border bg-card p-4 shadow-sm">
-        <h2 className="mb-3 text-sm font-extrabold text-slate-800 dark:text-slate-100">
+        <h2 className="mb-3 text-sm font-extrabold text-foreground">
           المظهر
         </h2>
         <div className="grid grid-cols-2 gap-2">
@@ -29,7 +29,7 @@ export default function SettingsPage() {
             className={`min-h-12 rounded-2xl border-2 px-3 py-3 text-sm font-bold transition-all active:scale-[0.98] ${
               theme === "light"
                 ? "border-apricot bg-apricot/15 text-apricot-deep"
-                : "border-card-border text-slate-600 dark:text-slate-300"
+                : "border-card-border text-muted"
             }`}
           >
             مضيء
@@ -40,7 +40,7 @@ export default function SettingsPage() {
             className={`min-h-12 rounded-2xl border-2 px-3 py-3 text-sm font-bold transition-all active:scale-[0.98] ${
               theme === "dark"
                 ? "border-apricot bg-apricot/15 text-apricot"
-                : "border-card-border text-slate-600 dark:text-slate-300"
+                : "border-card-border text-muted"
             }`}
           >
             داكن
@@ -49,7 +49,7 @@ export default function SettingsPage() {
       </section>
 
       <section className="rounded-2xl border border-card-border bg-card p-4 shadow-sm">
-        <h2 className="mb-3 text-sm font-extrabold text-slate-800 dark:text-slate-100">
+        <h2 className="mb-3 text-sm font-extrabold text-foreground">
           حجم الخط
         </h2>
         <div className="flex flex-col gap-2">
@@ -61,7 +61,7 @@ export default function SettingsPage() {
               className={`flex min-h-12 items-center rounded-2xl border-2 px-4 py-3 font-bold transition-all active:scale-[0.98] ${
                 fontScale === option.id
                   ? "border-apricot bg-apricot/15 text-apricot-deep dark:text-apricot"
-                  : "border-card-border text-slate-700 dark:text-slate-200"
+                  : "border-card-border text-foreground"
               }`}
               style={{ fontSize: `${Math.round(14 * option.scale)}px` }}
             >
