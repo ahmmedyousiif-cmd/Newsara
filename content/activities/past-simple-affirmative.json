@@ -28,6 +28,24 @@
       "answer": ["Two", "days", "ago,", "they", "played", "football."],
       "spoken": "Two days ago, they played football.",
       "translationAr": "قبل يومين، لعبوا كرة القدم."
+    },
+    {
+      "id": "ps-visit-negative",
+      "prompt": "Yesterday, I did not (visit) my grandmother.",
+      "sentenceType": "Negative",
+      "bank": ["grandmother.", "Yesterday,", "my", "visit", "visited", "did", "not", "I"],
+      "answer": ["Yesterday,", "I", "did", "not", "visit", "my", "grandmother."],
+      "spoken": "Yesterday, I did not visit my grandmother.",
+      "translationAr": "أمس، لم أزر جدتي."
+    },
+    {
+      "id": "ps-visit-question",
+      "prompt": "Did I (visit) my grandmother yesterday?",
+      "sentenceType": "Question",
+      "bank": ["yesterday?", "Did", "I", "visit", "visited", "my", "grandmother"],
+      "answer": ["Did", "I", "visit", "my", "grandmother", "yesterday?"],
+      "spoken": "Did I visit my grandmother yesterday?",
+      "translationAr": "هل زرتُ جدتي أمس؟"
     }
   ]
 }

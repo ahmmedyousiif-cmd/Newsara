@@ -68,6 +68,7 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
   const [feedback, setFeedback] = useState<"SUCCESS" | "ERROR" | null>(null);
   const [speaking, setSpeaking] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const [started, setStarted] = useState(false);
   const [firstTryCorrect, setFirstTryCorrect] = useState(0);
   const [date, setDate] = useState("");
   const firstMarkedRef = useRef(false);
@@ -269,6 +270,44 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
 
   if (!item) return null;
 
+  if (!started) {
+    return (
+      <div
+        dir="rtl"
+        className="mx-auto flex h-dvh min-h-dvh w-full max-w-md flex-col overflow-hidden bg-cream-soft px-4 py-5 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] dark:bg-[#131F24]"
+      >
+        <h1 className="text-center text-2xl font-extrabold text-foreground">الماضي البسيط</h1>
+        <p className="mt-2 text-center text-sm font-bold text-muted">
+          ثلاث طرق لبناء الجملة. اقرأها ثم ابدأ الترتيب.
+        </p>
+        <ul className="mt-4 flex flex-col gap-3">
+          <li className="rounded-2xl border border-card-border bg-card px-4 py-3">
+            <p className="text-sm font-extrabold text-apricot-deep">الإثبات</p>
+            <p className="mt-1 text-sm font-bold text-foreground">نستخدم شكل الفعل في الماضي.</p>
+            <p dir="ltr" className="mt-1 text-start text-lg font-extrabold text-foreground">I visited.</p>
+          </li>
+          <li className="rounded-2xl border border-card-border bg-card px-4 py-3">
+            <p className="text-sm font-extrabold text-apricot-deep">النفي</p>
+            <p className="mt-1 text-sm font-bold text-foreground">did not ثم أصل الفعل، لا نضيف ed.</p>
+            <p dir="ltr" className="mt-1 text-start text-lg font-extrabold text-foreground">I did not visit.</p>
+          </li>
+          <li className="rounded-2xl border border-card-border bg-card px-4 py-3">
+            <p className="text-sm font-extrabold text-apricot-deep">السؤال</p>
+            <p className="mt-1 text-sm font-bold text-foreground">Did ثم الفاعل ثم أصل الفعل.</p>
+            <p dir="ltr" className="mt-1 text-start text-lg font-extrabold text-foreground">Did I visit?</p>
+          </li>
+        </ul>
+        <button
+          type="button"
+          onClick={() => setStarted(true)}
+          className="mt-5 flex min-h-12 w-full items-center justify-center rounded-2xl bg-apricot text-base font-extrabold text-white active:scale-95"
+        >
+          ابدأ التمرين
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="relative mx-auto flex h-dvh min-h-dvh w-full max-w-md flex-col overflow-hidden bg-cream-soft pb-4 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] select-none dark:bg-[#131F24]">
       <LessonTopBar
@@ -331,7 +370,7 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
                               onClick={() =>
                                 speak(`prompt-${partIndex}`, spokenWord(part))
                               }
-                              className={`inline-flex items-center whitespace-nowrap px-px py-0 text-[clamp(0.95rem,3.8vw,1.25rem)] font-extrabold leading-none tracking-tight text-slate-900 active:scale-95 dark:text-white ${
+                              className={`inline-flex items-center whitespace-nowrap px-px py-0 text-lg font-extrabold leading-none text-slate-900 active:scale-95 dark:text-white ${
                                 speaking === `prompt-${partIndex}`
                                   ? "rounded-lg bg-apricot/20"
                                   : ""
