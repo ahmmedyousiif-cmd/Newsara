@@ -61,6 +61,23 @@ function GradeBlock({
                 ) : (
                   lesson.topics.map((topic) => {
                     const record = records[topic.exercise.id];
+                    const pronounScore =
+                      topic.exercise.id === "pronoun-mirror" && record
+                        ? record.correct === record.total
+                          ? 10
+                          : Math.round((record.correct / record.total) * 10)
+                        : null;
+                    if (pronounScore !== null) {
+                      return (
+                        <p key={topic.id} className="mt-1 text-sm font-extrabold text-foreground">
+                          {topic.titleAr}
+                          <span dir="ltr" className="ms-2 text-xs font-bold text-amber">
+                            {topic.titleEn}
+                          </span>
+                          <span className="ms-2 text-amber">{pronounScore}/10</span>
+                        </p>
+                      );
+                    }
                     return (
                       <p key={topic.id} className="text-xs font-bold text-muted">
                         {topic.titleAr}
