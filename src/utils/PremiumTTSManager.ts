@@ -121,25 +121,76 @@ class PremiumTTSManagerImpl {
     return this.playWord(text);
   }
 
-  async playWord(word: string, options: PlayOptions = {}): Promise<void> {
+  async playWord(word: string, _options: PlayOptions = {}): Promise<void> {
     if (typeof window === "undefined") return;
     const text = word.replace(/\s+/g, " ").trim();
-    if (!text) return;
+    if (!text || /[\u0600-\u06FF]/.test(text)) return;
 
     const generation = ++this.playGeneration;
     this.stopCurrent();
-    this.stopBrowserSpeech();
+    this.speakWithSystem(text, generation);
+  }
 
-    // Unlock audio on mobile (gesture-gated AudioContext).
+  private englishVoice(): SpeechSynthesisVoice | null {
+    const voices = window.speechSynthesis?.getVoices() ?? [];
+    const preferred = [
+      "Microsoft Aria Online (Natural) - English (United States)",
+      "Microsoft Zira - English (United States)",
+      "Microsoft David - English (United States)",
+      "Google US English",
+      "Samantha",
+    ];
+    for (const name of preferred) {
+      const match = voices.find((voice) => voice.name === name);
+      if (match) return match;
+    }
+    return (
+      voices.find((voice) => voice.lang.toLowerCase().startsWith("en-us")) ??
+      voices.find((voice) => voice.lang.toLowerCase().startsWith("en")) ??
+      null
+    );
+  }
+
+  private makeUtterance(text: string): SpeechSynthesisUtterance {
+    const utterance = new SpeechSynthesisUtterance(text);
+    const voice = this.englishVoice();
+    utterance.lang = voice?.lang || "en-US";
+    if (voice) utterance.voice = voice;
+    utterance.rate = 0.9;
+    utterance.volume = 1;
+    utterance.pitch = 1;
+    return utterance;
+  }
+
+  /** Free voice built into the phone or computer. Spoken in the tap, so mobile allows it. */
+  private speakWithSystem(text: string, generation: number): void {
+    const synth = window.speechSynthesis;
+    if (!synth) return;
+    const wasBusy = synth.speaking || synth.pending;
+    if (wasBusy) {
+      try {
+        synth.cancel();
+      } catch {
+        /* ignore */
+      }
+    }
     try {
-      void this.getContext().resume();
+      synth.resume();
+      synth.speak(this.makeUtterance(text));
     } catch {
       /* ignore */
     }
-
-    const buffer = await this.fetchAndDecode(text);
-    if (generation !== this.playGeneration) return;
-    if (buffer) this.playBuffer(buffer, options.gain ?? 1.35);
+    if (!wasBusy) return;
+    window.setTimeout(() => {
+      if (generation !== this.playGeneration) return;
+      if (synth.speaking || synth.pending) return;
+      try {
+        synth.resume();
+        synth.speak(this.makeUtterance(text));
+      } catch {
+        /* ignore */
+      }
+    }, 80);
   }
 
   cancel(): void {
