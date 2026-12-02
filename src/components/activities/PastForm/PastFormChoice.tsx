@@ -363,18 +363,25 @@ export function PastFormChoice({ activity }: { activity: PastFormActivity }) {
             </div>
           </div>
 
-            <div dir="ltr" className="mt-12 flex shrink-0 flex-row flex-nowrap items-stretch gap-4 px-4">
+            <div dir="ltr" className="mt-5 flex shrink-0 flex-wrap items-start justify-start gap-3 px-5">
               {bank.map((token) => {
                 const taken = selectedId === token.id;
                 if (taken) {
-                  return <span key={token.id} aria-hidden className="min-h-12 min-w-0 flex-1" />;
+                  return (
+                    <span
+                      key={token.id}
+                      aria-hidden
+                      className="inline-flex min-h-12 items-center px-2 text-lg font-extrabold opacity-0"
+                    >
+                      {token.text}
+                    </span>
+                  );
                 }
                 return (
                   <ChoiceTile
                     key={token.id}
                     token={token}
                     placed={false}
-                    wide
                     palette={palette}
                     speaking={speaking === token.id}
                     onSelect={() => {

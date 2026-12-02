@@ -409,7 +409,7 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
               ))}
             </div>
 
-            <div dir="ltr" className="mt-3 flex shrink-0 flex-wrap gap-2 px-3">
+            <div dir="ltr" className="mt-6 flex shrink-0 flex-wrap justify-end gap-2 px-5">
               {bank.map((token) => {
                 const taken = selectedIds.includes(token.id);
                 if (taken) {

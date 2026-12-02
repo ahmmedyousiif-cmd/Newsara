@@ -237,10 +237,10 @@ export function ComparativeExercise({ activity }: { activity: ComparativeActivit
               </div>
             </div>
 
-            <div dir="ltr" className="mt-12 flex shrink-0 flex-row flex-nowrap items-stretch gap-4 px-4">
+            <div dir="ltr" className="mt-16 flex shrink-0 items-center justify-between px-6">
               {(["er", "more"] as const).map((pattern) => {
                 const taken = chosenPattern === pattern;
-                if (taken) return <span key={pattern} aria-hidden className="min-h-12 min-w-0 flex-1" />;
+                if (taken) return <span key={pattern} aria-hidden className="inline-flex min-h-12 min-w-24" />;
                 return (
                   <PatternChip
                     key={pattern}
@@ -295,7 +295,7 @@ function PatternChip({
       className={
         placed
           ? "inline-flex items-center whitespace-nowrap bg-transparent px-0.5 text-lg font-extrabold leading-none text-apricot-deep shadow-none active:scale-95 dark:text-apricot"
-          : "inline-flex min-h-12 min-w-0 flex-1 items-center justify-center rounded-2xl border-2 border-b-4 border-[#EDD9BC] bg-card text-lg font-extrabold text-black active:scale-95 disabled:opacity-70 dark:border-white/10 dark:text-white"
+          : "inline-flex min-h-12 min-w-24 items-center justify-center rounded-2xl border-2 border-b-4 border-[#EDD9BC] bg-card px-4 text-lg font-extrabold text-black active:scale-95 disabled:opacity-70 dark:border-white/10 dark:text-white"
       }
     >
       {label}

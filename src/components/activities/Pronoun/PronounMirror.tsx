@@ -191,10 +191,16 @@ export function PronounMirror({ activity }: { activity: PronounActivity }) {
               </div>
             </div>
 
-            <div dir="ltr" className="mt-12 flex shrink-0 flex-row flex-nowrap items-stretch gap-4 px-4">
-              {activity.mirrors.map((mirror) =>
-                picked === mirror ? (
-                  <span key={mirror} aria-hidden className="min-h-12 min-w-0 flex-1" />
+            <div dir="ltr" className="mt-8 grid shrink-0 grid-cols-2 gap-x-10 gap-y-4 px-6">
+              {activity.mirrors.map((mirror, index) => {
+                const place =
+                  index === 0
+                    ? "justify-self-start"
+                    : index === 1
+                      ? "justify-self-end"
+                      : "col-span-2 justify-self-end pe-10";
+                return picked === mirror ? (
+                  <span key={mirror} aria-hidden className={`inline-flex min-h-12 min-w-16 ${place}`} />
                 ) : (
                   <MirrorChip
                     key={mirror}
@@ -202,13 +208,14 @@ export function PronounMirror({ activity }: { activity: PronounActivity }) {
                     label={mirror}
                     placed={false}
                     disabled={Boolean(feedback || picked)}
+                    className={place}
                     onSelect={() => {
                       speak(mirror);
                       choose(mirror);
                     }}
                   />
-                ),
-              )}
+                );
+              })}
             </div>
           </LayoutGroup>
         </motion.div>
@@ -233,12 +240,14 @@ function MirrorChip({
   label,
   placed,
   disabled = false,
+  className = "",
   onSelect,
 }: {
   id: string;
   label: string;
   placed: boolean;
   disabled?: boolean;
+  className?: string;
   onSelect: () => void;
 }) {
   return (
@@ -254,7 +263,7 @@ function MirrorChip({
       className={
         placed
           ? "inline-flex items-center bg-transparent px-1 text-lg font-extrabold leading-none text-apricot-deep shadow-none active:scale-95 dark:text-apricot"
-          : "inline-flex min-h-12 min-w-0 flex-1 items-center justify-center rounded-2xl border-2 border-b-4 border-[#EDD9BC] bg-card text-lg font-extrabold text-black active:scale-95 disabled:opacity-70 dark:border-white/10 dark:text-white"
+          : `inline-flex min-h-12 min-w-16 items-center justify-center rounded-2xl border-2 border-b-4 border-[#EDD9BC] bg-card px-4 text-lg font-extrabold text-black active:scale-95 disabled:opacity-70 dark:border-white/10 dark:text-white ${className}`
       }
     >
       {label}
