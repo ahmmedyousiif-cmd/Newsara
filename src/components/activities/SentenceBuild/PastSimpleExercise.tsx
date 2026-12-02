@@ -146,7 +146,6 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
     if (!correct) {
       if (successTimer.current) window.clearTimeout(successTimer.current);
       if (sentenceTimer.current) window.clearTimeout(sentenceTimer.current);
-      PremiumTTSManager.cancel();
       playWrongSound();
       vibrateAnswerShift();
       setShake(true);
@@ -157,7 +156,6 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
 
     if (successTimer.current) window.clearTimeout(successTimer.current);
     if (sentenceTimer.current) window.clearTimeout(sentenceTimer.current);
-    PremiumTTSManager.cancel();
     const step = index;
     const last = step >= items.length - 1;
     successTimer.current = window.setTimeout(() => {
@@ -202,6 +200,9 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
   const removeToken = (id: string) => {
     if (feedback) return;
     if (successTimer.current) window.clearTimeout(successTimer.current);
+    if (sentenceTimer.current) window.clearTimeout(sentenceTimer.current);
+    PremiumTTSManager.cancel();
+    setSpeaking(null);
     const next = selectedIds.filter((current) => current !== id);
     lastCheckedRef.current = "";
     setSelectedIds(next);
@@ -343,7 +344,6 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
                   palette={palette}
                   speaking={speaking === token.id}
                   onSelect={() => {
-                    speak(token.id, spokenWord(token.text));
                     removeToken(token.id);
                   }}
                 />
