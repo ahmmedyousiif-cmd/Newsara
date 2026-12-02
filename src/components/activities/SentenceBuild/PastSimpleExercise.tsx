@@ -55,9 +55,8 @@ function spokenWord(text: string) {
 
 function promptRows(prompt: string): [string[], string[]] {
   const words = prompt.split(/\s+/).filter(Boolean);
-  const paren = words.findIndex((word) => word.includes("("));
-  if (paren <= 0) return [words, []];
-  return [words.slice(0, paren), words.slice(paren)];
+  const firstLineCount = Math.min(4, Math.max(1, words.length - 1));
+  return [words.slice(0, firstLineCount), words.slice(firstLineCount)];
 }
 
 export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
@@ -317,30 +316,38 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
                           lineIndex === 0
                             ? wordIndex
                             : promptRows(item.prompt)[0].length + wordIndex;
+                        const isLastOfSecondLine =
+                          lineIndex === 1 && wordIndex === line.length - 1;
                         return (
-                          <button
+                          <span
                             key={`${item.id}-prompt-${partIndex}`}
-                            type="button"
-                            dir="ltr"
-                            onClick={() =>
-                              speak(`prompt-${partIndex}`, spokenWord(part))
-                            }
-                            className={`inline-flex items-center whitespace-nowrap px-0.5 py-0 text-[clamp(1.125rem,4.8vw,1.25rem)] font-extrabold leading-tight tracking-tight text-slate-900 active:scale-95 dark:text-white ${
-                              speaking === `prompt-${partIndex}`
-                                ? "rounded-lg bg-apricot/20"
-                                : ""
-                            }`}
+                            className="inline-flex items-center"
                           >
-                            {part}
-                          </button>
+                            <button
+                              type="button"
+                              dir="ltr"
+                              onClick={() =>
+                                speak(`prompt-${partIndex}`, spokenWord(part))
+                              }
+                              className={`inline-flex items-center whitespace-nowrap px-0.5 py-0 text-[clamp(1.125rem,4.8vw,1.25rem)] font-extrabold leading-tight tracking-tight text-slate-900 active:scale-95 dark:text-white ${
+                                speaking === `prompt-${partIndex}`
+                                  ? "rounded-lg bg-apricot/20"
+                                  : ""
+                              }`}
+                            >
+                              {part}
+                            </button>
+                            {isLastOfSecondLine ? (
+                              <span className="ms-1 whitespace-nowrap text-sm font-bold leading-none text-slate-500">
+                                ({item.sentenceType})
+                              </span>
+                            ) : null}
+                          </span>
                         );
                       })}
                     </div>
                   ),
                 )}
-                <p className="mt-0.5 text-sm font-bold leading-none text-slate-500">
-                  ({item.sentenceType})
-                </p>
               </div>
             </div>
           </div>
