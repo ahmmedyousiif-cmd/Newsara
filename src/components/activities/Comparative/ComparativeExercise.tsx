@@ -237,19 +237,30 @@ export function ComparativeExercise({ activity }: { activity: ComparativeActivit
               </div>
             </div>
 
-            <div dir="ltr" className="mt-16 flex shrink-0 items-center justify-between px-6">
-              {(["er", "more"] as const).map((pattern) => {
+            <div
+              dir="ltr"
+              className={`grid shrink-0 grid-cols-2 gap-y-8 px-6 ${index % 2 === 0 ? "mt-6" : "mt-14"}`}
+            >
+              {(["er", "more"] as const).map((pattern, spot) => {
+                const places =
+                  index % 2 === 0
+                    ? ["justify-self-start self-start", "justify-self-end self-end"]
+                    : ["justify-self-end self-start", "justify-self-start self-end"];
                 const taken = chosenPattern === pattern;
-                if (taken) return <span key={pattern} aria-hidden className="inline-flex min-h-12 min-w-24" />;
                 return (
-                  <PatternChip
-                    key={pattern}
-                    id={`${item.id}-${pattern}`}
-                    label={pattern === "er" ? "+ er" : "more"}
-                    placed={false}
-                    disabled={Boolean(feedback || built)}
-                    onSelect={() => apply(pattern)}
-                  />
+                  <div key={pattern} className={places[spot]}>
+                    {taken ? (
+                      <span aria-hidden className="inline-flex min-h-12 min-w-24" />
+                    ) : (
+                      <PatternChip
+                        id={`${item.id}-${pattern}`}
+                        label={pattern === "er" ? "+ er" : "more"}
+                        placed={false}
+                        disabled={Boolean(feedback || built)}
+                        onSelect={() => apply(pattern)}
+                      />
+                    )}
+                  </div>
                 );
               })}
             </div>

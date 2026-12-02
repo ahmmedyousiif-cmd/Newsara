@@ -363,32 +363,42 @@ export function PastFormChoice({ activity }: { activity: PastFormActivity }) {
             </div>
           </div>
 
-            <div dir="ltr" className="mt-5 flex shrink-0 flex-wrap items-start justify-start gap-3 px-5">
-              {bank.map((token) => {
+            <div
+              dir="ltr"
+              className={`grid shrink-0 grid-cols-2 gap-x-6 gap-y-5 px-5 ${
+                index % 3 === 1 ? "mt-12" : index % 3 === 2 ? "mt-8" : "mt-4"
+              }`}
+            >
+              {bank.map((token, spot) => {
+                const places = [
+                  ["justify-self-start", "justify-self-end self-end", "col-span-2 justify-self-start ps-14"],
+                  ["justify-self-end", "justify-self-start self-end", "col-span-2 justify-self-end pe-10"],
+                  ["self-end justify-self-start", "col-span-2 justify-self-end", "justify-self-start"],
+                ];
+                const place = places[index % 3][spot] ?? "justify-self-start";
                 const taken = selectedId === token.id;
-                if (taken) {
-                  return (
-                    <span
-                      key={token.id}
-                      aria-hidden
-                      className="inline-flex min-h-12 items-center px-2 text-lg font-extrabold opacity-0"
-                    >
-                      {token.text}
-                    </span>
-                  );
-                }
                 return (
-                  <ChoiceTile
-                    key={token.id}
-                    token={token}
-                    placed={false}
-                    palette={palette}
-                    speaking={speaking === token.id}
-                    onSelect={() => {
-                      speak(token.id, spokenWord(token.text));
-                      addToken(token.id);
-                    }}
-                  />
+                  <div key={token.id} className={place}>
+                    {taken ? (
+                      <span
+                        aria-hidden
+                        className="inline-flex min-h-12 items-center px-2 text-lg font-extrabold opacity-0"
+                      >
+                        {token.text}
+                      </span>
+                    ) : (
+                      <ChoiceTile
+                        token={token}
+                        placed={false}
+                        palette={palette}
+                        speaking={speaking === token.id}
+                        onSelect={() => {
+                          speak(token.id, spokenWord(token.text));
+                          addToken(token.id);
+                        }}
+                      />
+                    )}
+                  </div>
                 );
               })}
             </div>

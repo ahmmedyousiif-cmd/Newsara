@@ -191,14 +191,19 @@ export function PronounMirror({ activity }: { activity: PronounActivity }) {
               </div>
             </div>
 
-            <div dir="ltr" className="mt-8 grid shrink-0 grid-cols-2 gap-x-10 gap-y-4 px-6">
-              {activity.mirrors.map((mirror, index) => {
-                const place =
-                  index === 0
-                    ? "justify-self-start"
-                    : index === 1
-                      ? "justify-self-end"
-                      : "col-span-2 justify-self-end pe-10";
+            <div
+              dir="ltr"
+              className={`grid shrink-0 grid-cols-2 gap-x-8 gap-y-5 px-6 ${
+                index % 3 === 1 ? "mt-12" : "mt-6"
+              }`}
+            >
+              {activity.mirrors.map((mirror, spot) => {
+                const places = [
+                  ["justify-self-start", "self-end justify-self-end", "col-span-2 justify-self-start ps-16"],
+                  ["justify-self-end", "justify-self-start", "col-span-2 justify-self-end pe-8"],
+                  ["self-end justify-self-start", "justify-self-end", "col-span-2 justify-self-start ps-6"],
+                ];
+                const place = places[index % 3][spot] ?? "justify-self-start";
                 return picked === mirror ? (
                   <span key={mirror} aria-hidden className={`inline-flex min-h-12 min-w-16 ${place}`} />
                 ) : (
