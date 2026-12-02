@@ -54,10 +54,7 @@ export function ExerciseCompletionCard({
 
   const rows = [
     ["اسم الدرس", lessonName],
-    ["الجمل المكتملة", `${completed} من ${total}`],
-    ["الإجابات الصحيحة", String(correctAnswers)],
     ["النتيجة", `${scoreOutOfTen}/10`],
-    ["النسبة", `${percent}%`],
     ["التاريخ", date],
   ];
 
@@ -117,40 +114,36 @@ export function ExerciseCompletionCard({
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ type: "spring", stiffness: 380, damping: 28 }}
-        className="relative z-10 max-h-full overflow-y-auto rounded-2xl border border-[#EDD9BC] bg-card px-4 py-4 shadow-md dark:border-white/10"
-        style={{ touchAction: "pan-y" }}
+        className="relative z-10 flex max-h-full flex-col overflow-hidden rounded-2xl border border-[#EDD9BC] bg-card px-3 py-3 shadow-md dark:border-white/10"
       >
         <motion.p
           initial={{ scale: 0.9 }}
           animate={{ scale: 1 }}
           transition={{ type: "spring", stiffness: 420, damping: 18 }}
-          className="text-center text-xl font-extrabold text-slate-900 dark:text-white"
+          className="text-center text-lg font-extrabold leading-tight text-slate-900 dark:text-white"
         >
           {perfect ? "أحسنت! بدون أخطاء." : "أحسنت! اكتمل التمرين."}
         </motion.p>
-        <dl className="mt-3 space-y-2">
+        <dl className="mt-2 space-y-1">
           {rows.map(([label, value]) => (
             <div
               key={label}
-              className="flex items-center justify-between gap-3 rounded-2xl bg-cream-soft px-3 py-2.5 dark:bg-[#1A2C34]"
+              className="flex items-center justify-between gap-3 px-1 py-0.5"
             >
-              <dt className="text-sm font-bold text-slate-500">{label}</dt>
-              <dd className="text-end text-base font-extrabold text-slate-900 dark:text-white">
+              <dt className="text-xs font-bold text-slate-500">{label}</dt>
+              <dd className="text-end text-sm font-extrabold text-slate-900 dark:text-white">
                 {value}
               </dd>
             </div>
           ))}
         </dl>
-        <ul className="mt-3 space-y-2">
+        <ul className="mt-2 space-y-1">
           {sentences.map((sentence) => (
-            <li
-              key={sentence.en}
-              className="rounded-2xl bg-cream-soft px-3 py-2 dark:bg-[#1A2C34]"
-            >
-              <p dir="ltr" className="text-start text-sm font-extrabold text-slate-900 dark:text-white">
+            <li key={sentence.en}>
+              <p dir="ltr" className="text-start text-sm font-extrabold leading-tight text-slate-900 dark:text-white">
                 {sentence.en}
               </p>
-              <p dir="rtl" className="mt-0.5 text-sm font-bold text-slate-500">
+              <p dir="rtl" className="text-sm font-bold leading-tight text-slate-500">
                 {sentence.ar}
               </p>
             </li>
@@ -160,7 +153,7 @@ export function ExerciseCompletionCard({
           type="button"
           data-review="retry"
           onClick={onRetry}
-          className="mt-3 flex min-h-12 w-full items-center justify-center rounded-2xl bg-apricot text-base font-extrabold text-white transition-transform active:scale-95"
+          className="mt-2 flex min-h-12 w-full items-center justify-center rounded-2xl bg-apricot text-base font-extrabold text-white transition-transform active:scale-95"
         >
           إعادة التمرين
         </button>
