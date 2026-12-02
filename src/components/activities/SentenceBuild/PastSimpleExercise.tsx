@@ -53,8 +53,11 @@ function spokenWord(text: string) {
   return text.replace(/[.,!?()]/g, "").trim();
 }
 
-function promptWords(prompt: string) {
-  return prompt.split(/\s+/).filter(Boolean);
+function promptRows(prompt: string): [string[], string[]] {
+  const words = prompt.split(/\s+/).filter(Boolean);
+  const paren = words.findIndex((word) => word.includes("("));
+  if (paren <= 0) return [words, []];
+  return [words.slice(0, paren), words.slice(paren)];
 }
 
 export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
@@ -303,23 +306,38 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
                 <SpeakerIcon large />
               </button>
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-x-1 gap-y-0 leading-tight">
-                  {promptWords(item.prompt).map((part, partIndex) => (
-                    <button
-                      key={`${item.id}-prompt-${partIndex}`}
-                      type="button"
-                      dir="ltr"
-                      onClick={() =>
-                        speak(`prompt-${partIndex}`, spokenWord(part))
-                      }
-                      className={`inline-flex items-center whitespace-nowrap px-0.5 py-0 text-[clamp(1.125rem,4.8vw,1.25rem)] font-extrabold leading-tight tracking-tight text-slate-900 active:scale-95 dark:text-white ${
-                        speaking === `prompt-${partIndex}` ? "rounded-lg bg-apricot/20" : ""
-                      }`}
+                {promptRows(item.prompt).map((line, lineIndex) =>
+                  line.length === 0 ? null : (
+                    <div
+                      key={`${item.id}-line-${lineIndex}`}
+                      className="flex flex-wrap items-center gap-x-1 gap-y-0 leading-tight"
                     >
-                      {part}
-                    </button>
-                  ))}
-                </div>
+                      {line.map((part, wordIndex) => {
+                        const partIndex =
+                          lineIndex === 0
+                            ? wordIndex
+                            : promptRows(item.prompt)[0].length + wordIndex;
+                        return (
+                          <button
+                            key={`${item.id}-prompt-${partIndex}`}
+                            type="button"
+                            dir="ltr"
+                            onClick={() =>
+                              speak(`prompt-${partIndex}`, spokenWord(part))
+                            }
+                            className={`inline-flex items-center whitespace-nowrap px-0.5 py-0 text-[clamp(1.125rem,4.8vw,1.25rem)] font-extrabold leading-tight tracking-tight text-slate-900 active:scale-95 dark:text-white ${
+                              speaking === `prompt-${partIndex}`
+                                ? "rounded-lg bg-apricot/20"
+                                : ""
+                            }`}
+                          >
+                            {part}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ),
+                )}
                 <p className="mt-0.5 text-sm font-bold leading-none text-slate-500">
                   ({item.sentenceType})
                 </p>
