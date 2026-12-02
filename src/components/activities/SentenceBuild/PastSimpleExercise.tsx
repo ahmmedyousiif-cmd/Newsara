@@ -309,7 +309,7 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
                   line.length === 0 ? null : (
                     <div
                       key={`${item.id}-line-${lineIndex}`}
-                      className="flex flex-wrap items-center gap-x-1 gap-y-0 leading-tight"
+                      className="flex flex-nowrap items-center gap-x-0.5 leading-none"
                     >
                       {line.map((part, wordIndex) => {
                         const partIndex =
@@ -329,7 +329,7 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
                               onClick={() =>
                                 speak(`prompt-${partIndex}`, spokenWord(part))
                               }
-                              className={`inline-flex items-center whitespace-nowrap px-0.5 py-0 text-[clamp(1.125rem,4.8vw,1.25rem)] font-extrabold leading-tight tracking-tight text-slate-900 active:scale-95 dark:text-white ${
+                              className={`inline-flex items-center whitespace-nowrap px-px py-0 text-[clamp(0.95rem,3.8vw,1.25rem)] font-extrabold leading-none tracking-tight text-slate-900 active:scale-95 dark:text-white ${
                                 speaking === `prompt-${partIndex}`
                                   ? "rounded-lg bg-apricot/20"
                                   : ""
@@ -338,7 +338,7 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
                               {part}
                             </button>
                             {isLastOfSecondLine ? (
-                              <span className="ms-1 whitespace-nowrap text-sm font-bold leading-none text-slate-500">
+                              <span className="ms-1 whitespace-nowrap text-[clamp(0.8rem,3.2vw,0.95rem)] font-bold leading-none text-slate-500">
                                 ({item.sentenceType})
                               </span>
                             ) : null}
