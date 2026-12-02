@@ -65,6 +65,118 @@
             { "id": "intermediate-1-u1-l7", "number": 7, "titleEn": "Lesson 7", "titleAr": "الدرس السابع", "topics": [] },
             { "id": "intermediate-1-u1-l8", "number": 8, "titleEn": "Lesson 8", "titleAr": "الدرس الثامن", "topics": [] }
           ]
+        },
+        {
+          "id": "intermediate-1-unit-2",
+          "number": 2,
+          "titleEn": "Unit 2",
+          "titleAr": "الوحدة الثانية",
+          "lessons": [
+            { "id": "intermediate-1-u2-l1", "number": 1, "titleEn": "Lesson 1", "titleAr": "الدرس الأول", "topics": [] },
+            { "id": "intermediate-1-u2-l2", "number": 2, "titleEn": "Lesson 2", "titleAr": "الدرس الثاني", "topics": [] },
+            { "id": "intermediate-1-u2-l3", "number": 3, "titleEn": "Lesson 3", "titleAr": "الدرس الثالث", "topics": [] },
+            { "id": "intermediate-1-u2-l4", "number": 4, "titleEn": "Lesson 4", "titleAr": "الدرس الرابع", "topics": [] },
+            { "id": "intermediate-1-u2-l5", "number": 5, "titleEn": "Lesson 5", "titleAr": "الدرس الخامس", "topics": [] },
+            { "id": "intermediate-1-u2-l6", "number": 6, "titleEn": "Lesson 6", "titleAr": "الدرس السادس", "topics": [] },
+            { "id": "intermediate-1-u2-l7", "number": 7, "titleEn": "Lesson 7", "titleAr": "الدرس السابع", "topics": [] },
+            { "id": "intermediate-1-u2-l8", "number": 8, "titleEn": "Lesson 8", "titleAr": "الدرس الثامن", "topics": [] }
+          ]
+        },
+        {
+          "id": "intermediate-1-unit-3",
+          "number": 3,
+          "titleEn": "Unit 3",
+          "titleAr": "الوحدة الثالثة",
+          "lessons": [
+            { "id": "intermediate-1-u3-l1", "number": 1, "titleEn": "Lesson 1", "titleAr": "الدرس الأول", "topics": [] },
+            { "id": "intermediate-1-u3-l2", "number": 2, "titleEn": "Lesson 2", "titleAr": "الدرس الثاني", "topics": [] },
+            { "id": "intermediate-1-u3-l3", "number": 3, "titleEn": "Lesson 3", "titleAr": "الدرس الثالث", "topics": [] },
+            { "id": "intermediate-1-u3-l4", "number": 4, "titleEn": "Lesson 4", "titleAr": "الدرس الرابع", "topics": [] },
+            { "id": "intermediate-1-u3-l5", "number": 5, "titleEn": "Lesson 5", "titleAr": "الدرس الخامس", "topics": [] },
+            { "id": "intermediate-1-u3-l6", "number": 6, "titleEn": "Lesson 6", "titleAr": "الدرس السادس", "topics": [] },
+            { "id": "intermediate-1-u3-l7", "number": 7, "titleEn": "Lesson 7", "titleAr": "الدرس السابع", "topics": [] },
+            { "id": "intermediate-1-u3-l8", "number": 8, "titleEn": "Lesson 8", "titleAr": "الدرس الثامن", "topics": [] }
+          ]
+        },
+        {
+          "id": "intermediate-1-unit-4",
+          "number": 4,
+          "titleEn": "Unit 4",
+          "titleAr": "الوحدة الرابعة",
+          "lessons": [
+            { "id": "intermediate-1-u4-l1", "number": 1, "titleEn": "Lesson 1", "titleAr": "الدرس الأول", "topics": [] },
+            { "id": "intermediate-1-u4-l2", "number": 2, "titleEn": "Lesson 2", "titleAr": "الدرس الثاني", "topics": [] },
+            { "id": "intermediate-1-u4-l3", "number": 3, "titleEn": "Lesson 3", "titleAr": "الدرس الثالث", "topics": [] },
+            { "id": "intermediate-1-u4-l4", "number": 4, "titleEn": "Lesson 4", "titleAr": "الدرس الرابع", "topics": [] },
+            { "id": "intermediate-1-u4-l5", "number": 5, "titleEn": "Lesson 5", "titleAr": "الدرس الخامس", "topics": [] },
+            { "id": "intermediate-1-u4-l6", "number": 6, "titleEn": "Lesson 6", "titleAr": "الدرس السادس", "topics": [] },
+            { "id": "intermediate-1-u4-l7", "number": 7, "titleEn": "Lesson 7", "titleAr": "الدرس السابع", "topics": [] },
+            { "id": "intermediate-1-u4-l8", "number": 8, "titleEn": "Lesson 8", "titleAr": "الدرس الثامن", "topics": [] }
+          ]
+        },
+        {
+          "id": "intermediate-1-unit-5",
+          "number": 5,
+          "titleEn": "Unit 5",
+          "titleAr": "الوحدة الخامسة",
+          "lessons": [
+            { "id": "intermediate-1-u5-l1", "number": 1, "titleEn": "Lesson 1", "titleAr": "الدرس الأول", "topics": [] },
+            { "id": "intermediate-1-u5-l2", "number": 2, "titleEn": "Lesson 2", "titleAr": "الدرس الثاني", "topics": [] },
+            { "id": "intermediate-1-u5-l3", "number": 3, "titleEn": "Lesson 3", "titleAr": "الدرس الثالث", "topics": [] },
+            { "id": "intermediate-1-u5-l4", "number": 4, "titleEn": "Lesson 4", "titleAr": "الدرس الرابع", "topics": [] },
+            { "id": "intermediate-1-u5-l5", "number": 5, "titleEn": "Lesson 5", "titleAr": "الدرس الخامس", "topics": [] },
+            { "id": "intermediate-1-u5-l6", "number": 6, "titleEn": "Lesson 6", "titleAr": "الدرس السادس", "topics": [] },
+            { "id": "intermediate-1-u5-l7", "number": 7, "titleEn": "Lesson 7", "titleAr": "الدرس السابع", "topics": [] },
+            { "id": "intermediate-1-u5-l8", "number": 8, "titleEn": "Lesson 8", "titleAr": "الدرس الثامن", "topics": [] }
+          ]
+        },
+        {
+          "id": "intermediate-1-unit-6",
+          "number": 6,
+          "titleEn": "Unit 6",
+          "titleAr": "الوحدة السادسة",
+          "lessons": [
+            { "id": "intermediate-1-u6-l1", "number": 1, "titleEn": "Lesson 1", "titleAr": "الدرس الأول", "topics": [] },
+            { "id": "intermediate-1-u6-l2", "number": 2, "titleEn": "Lesson 2", "titleAr": "الدرس الثاني", "topics": [] },
+            { "id": "intermediate-1-u6-l3", "number": 3, "titleEn": "Lesson 3", "titleAr": "الدرس الثالث", "topics": [] },
+            { "id": "intermediate-1-u6-l4", "number": 4, "titleEn": "Lesson 4", "titleAr": "الدرس الرابع", "topics": [] },
+            { "id": "intermediate-1-u6-l5", "number": 5, "titleEn": "Lesson 5", "titleAr": "الدرس الخامس", "topics": [] },
+            { "id": "intermediate-1-u6-l6", "number": 6, "titleEn": "Lesson 6", "titleAr": "الدرس السادس", "topics": [] },
+            { "id": "intermediate-1-u6-l7", "number": 7, "titleEn": "Lesson 7", "titleAr": "الدرس السابع", "topics": [] },
+            { "id": "intermediate-1-u6-l8", "number": 8, "titleEn": "Lesson 8", "titleAr": "الدرس الثامن", "topics": [] }
+          ]
+        },
+        {
+          "id": "intermediate-1-unit-7",
+          "number": 7,
+          "titleEn": "Unit 7",
+          "titleAr": "الوحدة السابعة",
+          "lessons": [
+            { "id": "intermediate-1-u7-l1", "number": 1, "titleEn": "Lesson 1", "titleAr": "الدرس الأول", "topics": [] },
+            { "id": "intermediate-1-u7-l2", "number": 2, "titleEn": "Lesson 2", "titleAr": "الدرس الثاني", "topics": [] },
+            { "id": "intermediate-1-u7-l3", "number": 3, "titleEn": "Lesson 3", "titleAr": "الدرس الثالث", "topics": [] },
+            { "id": "intermediate-1-u7-l4", "number": 4, "titleEn": "Lesson 4", "titleAr": "الدرس الرابع", "topics": [] },
+            { "id": "intermediate-1-u7-l5", "number": 5, "titleEn": "Lesson 5", "titleAr": "الدرس الخامس", "topics": [] },
+            { "id": "intermediate-1-u7-l6", "number": 6, "titleEn": "Lesson 6", "titleAr": "الدرس السادس", "topics": [] },
+            { "id": "intermediate-1-u7-l7", "number": 7, "titleEn": "Lesson 7", "titleAr": "الدرس السابع", "topics": [] },
+            { "id": "intermediate-1-u7-l8", "number": 8, "titleEn": "Lesson 8", "titleAr": "الدرس الثامن", "topics": [] }
+          ]
+        },
+        {
+          "id": "intermediate-1-unit-8",
+          "number": 8,
+          "titleEn": "Unit 8",
+          "titleAr": "الوحدة الثامنة",
+          "lessons": [
+            { "id": "intermediate-1-u8-l1", "number": 1, "titleEn": "Lesson 1", "titleAr": "الدرس الأول", "topics": [] },
+            { "id": "intermediate-1-u8-l2", "number": 2, "titleEn": "Lesson 2", "titleAr": "الدرس الثاني", "topics": [] },
+            { "id": "intermediate-1-u8-l3", "number": 3, "titleEn": "Lesson 3", "titleAr": "الدرس الثالث", "topics": [] },
+            { "id": "intermediate-1-u8-l4", "number": 4, "titleEn": "Lesson 4", "titleAr": "الدرس الرابع", "topics": [] },
+            { "id": "intermediate-1-u8-l5", "number": 5, "titleEn": "Lesson 5", "titleAr": "الدرس الخامس", "topics": [] },
+            { "id": "intermediate-1-u8-l6", "number": 6, "titleEn": "Lesson 6", "titleAr": "الدرس السادس", "topics": [] },
+            { "id": "intermediate-1-u8-l7", "number": 7, "titleEn": "Lesson 7", "titleAr": "الدرس السابع", "topics": [] },
+            { "id": "intermediate-1-u8-l8", "number": 8, "titleEn": "Lesson 8", "titleAr": "الدرس الثامن", "topics": [] }
+          ]
         }
       ]
     }
