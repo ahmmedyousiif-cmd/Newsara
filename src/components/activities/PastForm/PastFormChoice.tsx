@@ -11,7 +11,7 @@ import { formatArabicDate, encouragementForStep } from "@/lib/rewardCopy";
 import { recordExerciseResult } from "@/lib/learningProgress";
 import { playFinaleSound, playSuccessSound, playWrongSound, vibrateAnswerShift } from "@/lib/sounds";
 import { normalizeAnswer } from "@/lib/typo";
-import { choiceGridClass } from "@/components/activities/choiceGrid";
+import { choiceGridClass, sentenceCardClass } from "@/components/activities/choiceGrid";
 import { PremiumTTSManager } from "@/utils/PremiumTTSManager";
 import type { PastFormActivity, PastFormItem } from "@/types/pastForm";
 
@@ -292,7 +292,7 @@ export function PastFormChoice({ activity }: { activity: PastFormActivity }) {
           <div
             dir="ltr"
             data-review-shake={shake ? "1" : "0"}
-            className="mx-3 mt-4 rounded-2xl border border-[#EDD9BC] bg-[#FFFDF8] px-3 py-5 shadow-sm dark:border-white/10 dark:bg-white/5"
+            className={`mx-3 mt-4 rounded-2xl border border-[#EDD9BC] bg-[#FFFDF8] px-3 py-5 dark:border-white/10 dark:bg-white/5 ${sentenceCardClass}`}
           >
             <div className="flex items-start">
               <button

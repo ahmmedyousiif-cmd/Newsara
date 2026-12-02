@@ -10,7 +10,7 @@ import { ExerciseCompletionCard } from "@/components/activities/SentenceBuild/Ex
 import { encouragementForStep, formatArabicDate } from "@/lib/rewardCopy";
 import { recordExerciseResult } from "@/lib/learningProgress";
 import { playFinaleSound, playSuccessSound, playWrongSound, vibrateAnswerShift } from "@/lib/sounds";
-import { choiceGridClass } from "@/components/activities/choiceGrid";
+import { choiceGridClass, sentenceCardClass } from "@/components/activities/choiceGrid";
 import { PremiumTTSManager } from "@/utils/PremiumTTSManager";
 import type { ComparativeActivity, ComparativePattern } from "@/types/comparative";
 
@@ -191,7 +191,7 @@ export function ComparativeExercise({ activity }: { activity: ComparativeActivit
             <div
               dir="ltr"
               data-review-shake={shake ? "1" : "0"}
-              className="mx-3 mt-4 rounded-2xl border border-[#EDD9BC] bg-[#FFFDF8] px-3 py-5 shadow-sm dark:border-white/10 dark:bg-white/5"
+              className={`mx-3 mt-4 rounded-2xl border border-[#EDD9BC] bg-[#FFFDF8] px-3 py-5 dark:border-white/10 dark:bg-white/5 ${sentenceCardClass}`}
             >
               <div className="flex items-start gap-1">
                 <button

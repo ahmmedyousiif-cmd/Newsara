@@ -8,7 +8,7 @@ import { playFinaleSound, playSuccessSound, playWrongSound, vibrateAnswerShift }
 import { encouragementForStep, formatArabicDate } from "@/lib/rewardCopy";
 import { normalizeAnswer } from "@/lib/typo";
 import type { SentenceBuildActivity, SentenceBuildItem } from "@/types/sentenceBuild";
-import { choiceGridClass } from "@/components/activities/choiceGrid";
+import { choiceGridClass, sentenceCardClass } from "@/components/activities/choiceGrid";
 import { PremiumTTSManager } from "@/utils/PremiumTTSManager";
 import { LessonTopBar } from "@/components/activities/WordMeaning/LessonTopBar";
 import { LessonIntro } from "@/components/activities/LessonIntro";
@@ -319,7 +319,7 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
         >
           <div
             dir="ltr"
-            className={`mx-3 mt-4 rounded-2xl border border-[#EDD9BC] bg-[#FFFDF8] px-2 py-3 shadow-sm dark:border-white/10 dark:bg-white/5 ${
+            className={`mx-3 mt-4 rounded-2xl border border-[#EDD9BC] bg-[#FFFDF8] px-2 py-3 dark:border-white/10 dark:bg-white/5 ${sentenceCardClass} ${
               index > 0 ? "animate-question-shift" : ""
             }`}
           >
