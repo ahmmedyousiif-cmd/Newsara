@@ -268,7 +268,7 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
   if (!item) return null;
 
   return (
-    <div className="relative mx-auto flex h-dvh min-h-dvh w-full max-w-md flex-col overflow-hidden bg-cream-soft pb-6 select-none dark:bg-[#131F24]">
+    <div className="relative mx-auto flex h-dvh min-h-dvh w-full max-w-md flex-col overflow-hidden bg-cream-soft pb-4 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] select-none dark:bg-[#131F24]">
       <LessonTopBar
         progress={Math.round(((index + 1) / items.length) * 100)}
       />
@@ -285,7 +285,7 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
         >
           <div
             dir="ltr"
-            className={`mx-4 mt-4 flex items-start gap-3 rounded-2xl border border-[#EDD9BC] bg-[#FFFDF8] px-3 py-3 shadow-sm dark:border-white/10 dark:bg-white/5 ${
+            className={`mx-3 mt-3 flex flex-wrap items-center gap-x-0.5 gap-y-0 rounded-2xl border border-[#EDD9BC] bg-[#FFFDF8] px-2 py-1.5 shadow-sm dark:border-white/10 dark:bg-white/5 ${
               index > 0 ? "animate-question-shift" : ""
             }`}
           >
@@ -295,41 +295,38 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
               data-review-listen={item.id}
               aria-label="استمع إلى الجملة"
               onClick={() => speak("sentence", item.spoken)}
-              className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-apricot-deep transition-transform active:scale-95 dark:text-apricot ${
+              className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-apricot-deep transition-transform active:scale-95 dark:text-apricot ${
                 speaking === "sentence" ? "bg-apricot/20" : ""
               }`}
             >
               <SpeakerIcon large />
             </button>
-            <p className="flex flex-wrap items-center pt-2 text-left text-xl font-extrabold leading-8 text-slate-900 dark:text-white">
-              {promptParts(item.prompt).map((part, partIndex) =>
-                part.trim() ? (
-                  <button
-                    key={`${item.id}-prompt-${partIndex}`}
-                    type="button"
-                    onClick={() =>
-                      speak(`prompt-${partIndex}`, spokenWord(part))
-                    }
-                    className={`inline-flex min-h-12 items-center rounded-xl px-1 active:scale-95 ${
-                      speaking === `prompt-${partIndex}` ? "bg-apricot/20" : ""
-                    }`}
-                  >
-                    {part}
-                  </button>
-                ) : (
-                  <span key={`${item.id}-space-${partIndex}`}>{part}</span>
-                ),
-              )}
-              <span className="text-base font-bold text-slate-500">
-                ({item.sentenceType})
-              </span>
-            </p>
+            {promptParts(item.prompt).map((part, partIndex) =>
+              part.trim() ? (
+                <button
+                  key={`${item.id}-prompt-${partIndex}`}
+                  type="button"
+                  dir="ltr"
+                  onClick={() =>
+                    speak(`prompt-${partIndex}`, spokenWord(part))
+                  }
+                  className={`inline-flex min-h-12 items-center rounded-xl px-1 text-xl font-extrabold leading-none text-slate-900 active:scale-95 dark:text-white ${
+                    speaking === `prompt-${partIndex}` ? "bg-apricot/20" : ""
+                  }`}
+                >
+                  {part}
+                </button>
+              ) : null,
+            )}
+            <span className="inline-flex min-h-12 items-center px-1 text-base font-bold leading-none text-slate-500">
+              ({item.sentenceType})
+            </span>
           </div>
 
           <LayoutGroup id={item.id}>
             <div
               dir="ltr"
-              className={`mx-4 mt-4 flex min-h-28 flex-wrap content-start gap-2 rounded-2xl border-2 border-dashed px-3 py-3 ${
+              className={`mx-3 mt-3 flex min-h-16 flex-wrap content-start gap-2 rounded-2xl border-2 border-dashed px-2 py-2 ${
                 feedback === "SUCCESS"
                   ? "border-[#3D9A6A] bg-[#3D9A6A]/10"
                   : "border-[#F0C48A] bg-[#FFF3E4] dark:border-apricot/40 dark:bg-apricot/10"
@@ -350,7 +347,7 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
               ))}
             </div>
 
-            <div dir="ltr" className="mt-5 flex flex-wrap gap-2 px-4">
+            <div dir="ltr" className="mt-3 flex flex-wrap gap-2 px-3">
               {bank.map((token) => {
                 const taken = selectedIds.includes(token.id);
                 if (taken) {
@@ -429,7 +426,7 @@ function WordTile({
       onClick={onSelect}
       dir="ltr"
       aria-label={token.text}
-      className="inline-flex min-h-12 touch-manipulation items-center justify-center rounded-2xl border-2 border-b-4 px-4 text-lg font-extrabold text-black shadow-sm active:scale-95 dark:text-white"
+      className="inline-flex min-h-12 min-w-12 touch-manipulation items-center justify-center rounded-2xl border-2 border-b-4 px-3 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] text-lg font-extrabold leading-none text-black shadow-sm active:scale-95 dark:text-white"
     >
       {token.text}
     </motion.button>
