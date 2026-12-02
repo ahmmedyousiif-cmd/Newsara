@@ -12,6 +12,7 @@ import {
 } from "@/lib/sounds";
 import { gradeTypedAnswer, normalizeAnswer } from "@/lib/typo";
 import { shuffleCards } from "@/types/matching";
+import { PremiumTTSManager } from "@/utils/PremiumTTSManager";
 import type {
   InteractionState,
   TranslateItem,
@@ -63,6 +64,7 @@ export function TranslateWordQuiz({
   const inputRef = useRef<HTMLInputElement>(null);
   const scoredRef = useRef(false);
   const flashTimerRef = useRef<number | null>(null);
+  const sentenceTimer = useRef<number | null>(null);
 
   const locked =
     interactionLocked ||
@@ -79,6 +81,8 @@ export function TranslateWordQuiz({
     setVerticalSelectedId(null);
     setPressFlashId(null);
     if (flashTimerRef.current) window.clearTimeout(flashTimerRef.current);
+    if (sentenceTimer.current) window.clearTimeout(sentenceTimer.current);
+    PremiumTTSManager.cancel();
     if (item.mode === "word-bank") {
       setBankOrder(shuffleCards(buildBank(item)));
     }
@@ -133,24 +137,36 @@ export function TranslateWordQuiz({
     }, 120);
   };
 
+  const speakEnglish = (text: string) => {
+    const spoken = text.replace(/[.,!?()]/g, "").trim();
+    if (spoken) void PremiumTTSManager.playWord(spoken);
+  };
+
   const handleSelectBankWord = (word: BankWord) => {
     if (locked) return;
     if (selectedIds[0] === word.id) return;
     flashPress(word.id);
+    speakEnglish(word.text);
     setSelectedIds([word.id]);
   };
 
   const handleDeselectBankWord = (word: BankWord) => {
     if (locked) return;
     flashPress(word.id);
+    PremiumTTSManager.cancel();
     setSelectedIds((prev) => prev.filter((id) => id !== word.id));
   };
 
   const handleSelectVertical = (optionId: string) => {
     if (locked) return;
-    // Tap again to clear; otherwise replace selection (single choice).
-    // No tap tone — only success/error plays on check.
-    setVerticalSelectedId((prev) => (prev === optionId ? null : optionId));
+    if (verticalSelectedId === optionId) {
+      PremiumTTSManager.cancel();
+      setVerticalSelectedId(null);
+      return;
+    }
+    const text = verticalOptions.find((option) => option.id === optionId)?.text ?? "";
+    speakEnglish(text);
+    setVerticalSelectedId(optionId);
   };
 
   const handleCheck = () => {
@@ -179,10 +195,14 @@ export function TranslateWordQuiz({
     }
 
     scoredRef.current = true;
+    if (sentenceTimer.current) window.clearTimeout(sentenceTimer.current);
     if (next === "SUCCESS" || next === "TYPO") {
-      // One tone only: finale on last question, otherwise single success file.
       if (isFinalItem) playFinaleSound();
       else playSuccessSound();
+      const spoken = correctDisplay;
+      sentenceTimer.current = window.setTimeout(() => {
+        void PremiumTTSManager.playWord(spoken);
+      }, 160);
       onResult?.(true);
     } else {
       playWrongSound();

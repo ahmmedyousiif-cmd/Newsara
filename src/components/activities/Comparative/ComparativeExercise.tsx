@@ -62,12 +62,14 @@ export function ComparativeExercise({ activity }: { activity: ComparativeActivit
     if (!item || feedback || built) return;
     const text = choice === "er" ? item.erText : item.moreText;
     setBuilt(text);
+    void PremiumTTSManager.playWord(text);
     const correct = choice === item.pattern;
     if (!firstMarkedRef.current) {
       firstMarkedRef.current = true;
       if (correct) setFirstTryCorrect((count) => count + 1);
     }
     if (!correct) {
+      if (sentenceTimer.current) window.clearTimeout(sentenceTimer.current);
       playWrongSound();
       vibrateAnswerShift();
       setShake(true);
@@ -85,7 +87,7 @@ export function ComparativeExercise({ activity }: { activity: ComparativeActivit
         vibrateAnswerShift();
       }
       if (sentenceTimer.current) window.clearTimeout(sentenceTimer.current);
-      sentenceTimer.current = window.setTimeout(() => speak(spoken), last ? 980 : 720);
+      sentenceTimer.current = window.setTimeout(() => speak(spoken), 160);
     }, 320);
   };
 
@@ -189,13 +191,7 @@ export function ComparativeExercise({ activity }: { activity: ComparativeActivit
                 <button
                   type="button"
                   aria-label="استمع"
-                  onClick={() =>
-                    speak(
-                      feedback === "SUCCESS"
-                        ? item.spoken
-                        : `${item.left} is ${shown} than ${item.right}.`,
-                    )
-                  }
+                  onClick={() => speak(item.spoken)}
                   className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-apricot-deep active:scale-95 dark:text-apricot ${
                     speaking ? "bg-apricot/20" : ""
                   }`}
@@ -205,7 +201,7 @@ export function ComparativeExercise({ activity }: { activity: ComparativeActivit
                 <div className="min-w-0 flex-1 pt-2">
                   <p className="flex flex-wrap items-center gap-x-1.5 gap-y-2 text-lg font-extrabold leading-none text-slate-900 dark:text-white">
                     <SentenceWord text={item.left} onHear={() => speak(item.left)} />
-                    <span>is</span>
+                    <SentenceWord text="is" onHear={() => speak("is")} />
                     <span className="relative inline-flex items-center justify-center">
                       <span aria-hidden className="invisible whitespace-nowrap px-0.5">
                         {longestForm}
@@ -229,7 +225,7 @@ export function ComparativeExercise({ activity }: { activity: ComparativeActivit
                         )}
                       </span>
                     </span>
-                    <span>than</span>
+                    <SentenceWord text="than" onHear={() => speak("than")} />
                     <span className="inline-flex items-center"><SentenceWord text={item.right} onHear={() => speak(item.right)} /><span>.</span></span>
                   </p>
                 </div>

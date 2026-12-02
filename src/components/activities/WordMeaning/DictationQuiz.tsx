@@ -37,6 +37,7 @@ export function DictationQuiz({
   const [typed, setTyped] = useState("");
   const scoredRef = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const sentenceTimer = useRef<number | null>(null);
 
   const locked =
     interactionLocked ||
@@ -49,6 +50,8 @@ export function DictationQuiz({
     scoredRef.current = false;
     setInteractionState("IDLE");
     setTyped("");
+    if (sentenceTimer.current) window.clearTimeout(sentenceTimer.current);
+    PremiumTTSManager.cancel();
   }, [item]);
 
   useEffect(() => {
@@ -66,10 +69,14 @@ export function DictationQuiz({
       grade === "correct" ? "SUCCESS" : grade === "typo" ? "TYPO" : "ERROR";
     scoredRef.current = true;
     const correct = next === "SUCCESS" || next === "TYPO";
-    void PremiumTTSManager.playWord(item.answerEn);
+    if (sentenceTimer.current) window.clearTimeout(sentenceTimer.current);
     if (correct) {
       if (isFinalItem) playFinaleSound();
       else playSuccessSound();
+      const spoken = item.answerEn;
+      sentenceTimer.current = window.setTimeout(() => {
+        void PremiumTTSManager.playWord(spoken);
+      }, 160);
     } else {
       playWrongSound();
     }

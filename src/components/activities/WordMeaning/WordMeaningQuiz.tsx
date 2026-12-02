@@ -51,6 +51,7 @@ export function WordMeaningQuiz({
   const [dictationIndex, setDictationIndex] = useState(0);
   const scoredRef = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const sentenceTimer = useRef<number | null>(null);
 
   const locked =
     interactionLocked ||
@@ -77,6 +78,8 @@ export function WordMeaningQuiz({
     setTyped("");
     setDictationItems(null);
     setDictationIndex(0);
+    if (sentenceTimer.current) window.clearTimeout(sentenceTimer.current);
+    PremiumTTSManager.cancel();
   }, [item]);
 
   useEffect(() => {
@@ -118,7 +121,13 @@ export function WordMeaningQuiz({
     if (correct) {
       if (isFinalItem) playFinaleSound();
       else playSuccessSound();
+      if (sentenceTimer.current) window.clearTimeout(sentenceTimer.current);
+      const spoken = item.promptEn;
+      sentenceTimer.current = window.setTimeout(() => {
+        void PremiumTTSManager.playWord(spoken);
+      }, 160);
     } else {
+      if (sentenceTimer.current) window.clearTimeout(sentenceTimer.current);
       playWrongSound();
     }
     onResult?.(correct);
@@ -199,9 +208,16 @@ export function WordMeaningQuiz({
                 />
               </svg>
             </button>
-            <p className="text-center text-4xl font-extrabold tracking-tight text-black sm:text-5xl dark:text-white">
+            <button
+              type="button"
+              dir="ltr"
+              onClick={() => {
+                void PremiumTTSManager.playWord(item.promptEn);
+              }}
+              className="text-center text-4xl font-extrabold tracking-tight text-black active:scale-95 sm:text-5xl dark:text-white"
+            >
               {item.promptEn}
-            </p>
+            </button>
           </div>
           {item.mode === "choice" && item.layout === "horizontal" ? (
             <div className="flex min-h-0 w-full max-w-sm flex-1 flex-col">

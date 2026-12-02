@@ -165,7 +165,7 @@ export function PastFormChoice({ activity }: { activity: PastFormActivity }) {
         playSuccessSound();
         vibrateAnswerShift();
       }
-      speakSentenceAfter(spoken, last ? 980 : 720);
+      speakSentenceAfter(spoken, 160);
     }, RISE_MS);
   };
 

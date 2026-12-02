@@ -168,7 +168,7 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
         playSuccessSound();
         vibrateAnswerShift();
       }
-      speakSentenceAfter(spoken, last ? 980 : 720);
+      speakSentenceAfter(spoken, 160);
     }, RISE_MS);
   };
 

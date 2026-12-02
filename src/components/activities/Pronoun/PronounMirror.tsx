@@ -83,7 +83,7 @@ export function PronounMirror({ activity }: { activity: PronounActivity }) {
         vibrateAnswerShift();
       }
       if (sentenceTimer.current) window.clearTimeout(sentenceTimer.current);
-      sentenceTimer.current = window.setTimeout(() => speak(spoken), last ? 980 : 720);
+      sentenceTimer.current = window.setTimeout(() => speak(spoken), 160);
     }, 320);
   };
 
@@ -161,7 +161,7 @@ export function PronounMirror({ activity }: { activity: PronounActivity }) {
                 <button
                   type="button"
                   aria-label="استمع"
-                  onClick={() => speak(feedback === "SUCCESS" ? item.spoken : item.source)}
+                  onClick={() => speak(item.spoken)}
                   className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-apricot-deep active:scale-95 dark:text-apricot ${
                     speaking ? "bg-apricot/20" : ""
                   }`}
@@ -169,7 +169,9 @@ export function PronounMirror({ activity }: { activity: PronounActivity }) {
                   <SpeakerIcon />
                 </button>
                 <div className="min-w-0 flex-1 pt-2">
-                  <p className="text-lg font-extrabold leading-none text-slate-900 dark:text-white">{item.source}</p>
+                  <p className="flex flex-wrap items-center gap-x-1.5 text-lg font-extrabold leading-none text-slate-900 dark:text-white">
+                    <EnglishBits text={item.source} onWord={(word) => speak(word)} />
+                  </p>
                   <p className="mt-4 flex flex-wrap items-center gap-x-1.5 text-lg font-extrabold leading-none text-slate-900 dark:text-white">
                     <span className="relative inline-flex items-center justify-center">
                       <span aria-hidden className="invisible px-1">
@@ -183,7 +185,7 @@ export function PronounMirror({ activity }: { activity: PronounActivity }) {
                         )}
                       </span>
                     </span>
-                    <span>{item.rest}</span>
+                    <EnglishBits text={item.rest} onWord={(word) => speak(word)} />
                   </p>
                 </div>
               </div>
@@ -257,6 +259,30 @@ function MirrorChip({
     >
       {label}
     </motion.button>
+  );
+}
+
+function EnglishBits({ text, onWord }: { text: string; onWord: (word: string) => void }) {
+  const words = text.split(/\s+/).filter(Boolean);
+  return (
+    <>
+      {words.map((part, index) => {
+        const spoken = part.replace(/[.,!?()]/g, "").trim();
+        return (
+          <button
+            key={`${part}-${index}`}
+            type="button"
+            dir="ltr"
+            onClick={() => {
+              if (spoken) onWord(spoken);
+            }}
+            className="inline-flex items-center whitespace-nowrap px-px py-0 text-lg font-extrabold leading-none text-slate-900 active:scale-95 dark:text-white"
+          >
+            {part}
+          </button>
+        );
+      })}
+    </>
   );
 }
 
