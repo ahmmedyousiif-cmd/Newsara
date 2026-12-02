@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { FeedbackSheet } from "@/components/activities/TranslateWord/FeedbackSheet";
@@ -8,6 +8,7 @@ import { LessonTopBar } from "@/components/activities/WordMeaning/LessonTopBar";
 import { LessonIntro } from "@/components/activities/LessonIntro";
 import { ExerciseCompletionCard } from "@/components/activities/SentenceBuild/ExerciseCompletionCard";
 import { encouragementForStep, formatArabicDate } from "@/lib/rewardCopy";
+import { createChoiceBalancer } from "@/lib/choiceOrder";
 import { recordExerciseResult } from "@/lib/learningProgress";
 import { playFinaleSound, playSuccessSound, playWrongSound, vibrateAnswerShift } from "@/lib/sounds";
 import { choiceGridClass, sentenceCardClass } from "@/components/activities/choiceGrid";
@@ -30,6 +31,12 @@ export function ComparativeExercise({ activity }: { activity: ComparativeActivit
   const sentenceTimer = useRef<number | null>(null);
 
   const item = items[index];
+  const choiceOrder = useRef(createChoiceBalancer()).current;
+  const patterns = useMemo(() => {
+    const pair = ["er", "more"] as const;
+    if (!item) return [...pair];
+    return choiceOrder.order(pair, (pattern) => pattern === item.pattern);
+  }, [choiceOrder, item]);
 
   useEffect(() => {
     setDate(formatArabicDate());
@@ -239,7 +246,7 @@ export function ComparativeExercise({ activity }: { activity: ComparativeActivit
             </div>
 
             <div dir="ltr" className={choiceGridClass(2)}>
-              {(["er", "more"] as const).map((pattern) => {
+              {patterns.map((pattern) => {
                 const taken = chosenPattern === pattern;
                 return (
                   <div key={pattern} className="min-w-0">

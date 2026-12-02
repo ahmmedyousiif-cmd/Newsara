@@ -37,6 +37,7 @@ export function TranslateActivityFlow({ activity }: TranslateActivityFlowProps) 
         key={item.id}
         instruction={activity.instruction}
         item={item}
+        sessionKey={activity.id}
         progress={progress}
         isFinalItem={index === items.length - 1}
         onContinue={handleContinue}

@@ -313,6 +313,7 @@ export function MatchingActivityFlow({ activity }: MatchingActivityFlowProps) {
                 key={`${meaningItem.id}-${roundSeed}`}
                 instruction="ما معنى الكلمة"
                 item={meaningItem}
+                sessionKey={`meaning-${roundSeed}`}
                 progress={lessonProgress}
                 isFinalItem={index === rewardIndex - 1}
                 pairs={pairs}

@@ -11,7 +11,7 @@ import {
   playWrongSound,
 } from "@/lib/sounds";
 import { gradeTypedAnswer, normalizeAnswer } from "@/lib/typo";
-import { shuffleCards } from "@/types/matching";
+import { choiceSession } from "@/lib/choiceOrder";
 import { choiceGridClass } from "@/components/activities/choiceGrid";
 import { PremiumTTSManager } from "@/utils/PremiumTTSManager";
 import type {
@@ -30,6 +30,8 @@ type TranslateWordQuizProps = {
   /** Last question in the lesson — play finale tone instead of success. */
   isFinalItem?: boolean;
   interactionLocked?: boolean;
+  /** Same key for every question in one exercise, so the correct slot keeps moving. */
+  sessionKey?: string;
   onResult?: (correct: boolean) => void;
   onContinue: () => void;
 };
@@ -47,15 +49,15 @@ export function TranslateWordQuiz({
   progress,
   isFinalItem = false,
   interactionLocked = false,
+  sessionKey = "translate",
   onResult,
   onContinue,
 }: TranslateWordQuizProps) {
   const [interactionState, setInteractionState] =
     useState<InteractionState>("IDLE");
   const [typed, setTyped] = useState("");
-  const [bankOrder, setBankOrder] = useState<BankWord[]>(() =>
-    item.mode === "word-bank" ? shuffleCards(buildBank(item)) : [],
-  );
+  const choiceOrder = useMemo(() => choiceSession(sessionKey), [sessionKey]);
+  const [bankOrder, setBankOrder] = useState<BankWord[]>([]);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [verticalSelectedId, setVerticalSelectedId] = useState<string | null>(
     null,
@@ -85,9 +87,15 @@ export function TranslateWordQuiz({
     if (sentenceTimer.current) window.clearTimeout(sentenceTimer.current);
     PremiumTTSManager.cancel();
     if (item.mode === "word-bank") {
-      setBankOrder(shuffleCards(buildBank(item)));
+      setBankOrder((current) =>
+        current.some((word) => word.id.startsWith(`${item.id}-`))
+          ? current
+          : choiceOrder.order(buildBank(item), (word) =>
+              item.answerWords.some((part) => normalizeAnswer(part) === normalizeAnswer(word.text)),
+            ),
+      );
     }
-  }, [item]);
+  }, [choiceOrder, item]);
 
   useEffect(() => {
     if (item.mode !== "text-input" || locked) return;
@@ -110,8 +118,8 @@ export function TranslateWordQuiz({
 
   const verticalOptions = useMemo(() => {
     if (item.mode !== "vertical-choice") return [];
-    return shuffleCards([...item.options]);
-  }, [item]);
+    return choiceOrder.order(item.options, (option) => option.id === item.correctId);
+  }, [choiceOrder, item]);
 
   const canCheck =
     !locked &&

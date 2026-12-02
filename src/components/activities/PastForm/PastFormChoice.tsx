@@ -10,6 +10,7 @@ import { ExerciseCompletionCard } from "@/components/activities/SentenceBuild/Ex
 import { formatArabicDate, encouragementForStep } from "@/lib/rewardCopy";
 import { recordExerciseResult } from "@/lib/learningProgress";
 import { playFinaleSound, playSuccessSound, playWrongSound, vibrateAnswerShift } from "@/lib/sounds";
+import { createChoiceBalancer } from "@/lib/choiceOrder";
 import { normalizeAnswer } from "@/lib/typo";
 import { choiceGridClass, sentenceCardClass } from "@/components/activities/choiceGrid";
 import { PremiumTTSManager } from "@/utils/PremiumTTSManager";
@@ -40,8 +41,8 @@ const chipColors = {
   },
 } as const;
 
-function tokensOf(item: PastFormItem): Token[] {
-  return item.options.map((text, index) => ({
+function tokensOf(item: PastFormItem, options: string[]): Token[] {
+  return options.map((text, index) => ({
     id: `${item.id}-${index}`,
     text,
   }));
@@ -77,7 +78,12 @@ export function PastFormChoice({ activity }: { activity: PastFormActivity }) {
   const sentenceTimer = useRef<number | null>(null);
 
   const item = items[index];
-  const bank = useMemo(() => (item ? tokensOf(item) : []), [item]);
+  const choiceOrder = useRef(createChoiceBalancer()).current;
+  const bank = useMemo(() => {
+    if (!item) return [];
+    const ordered = choiceOrder.order(item.options, (text) => normalizeAnswer(text) === normalizeAnswer(item.correct));
+    return tokensOf(item, ordered);
+  }, [choiceOrder, item]);
   const byId = useMemo(() => new Map(bank.map((token) => [token.id, token])), [bank]);
   const selected = selectedId ? byId.get(selectedId) ?? null : null;
   const prompt = item ? `${item.before} ______ ${item.after}` : "";

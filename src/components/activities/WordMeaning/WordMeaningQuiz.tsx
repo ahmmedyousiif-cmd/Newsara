@@ -9,7 +9,8 @@ import {
 } from "@/lib/sounds";
 import { gradeTypedAnswer } from "@/lib/typo";
 import { takeRotatingDictation } from "@/lib/lessonRounds";
-import { shuffleCards, type MatchingPair } from "@/types/matching";
+import { choiceSession } from "@/lib/choiceOrder";
+import type { MatchingPair } from "@/types/matching";
 import type { DictationItem, WordMeaningItem } from "@/types/meaning";
 import type { InteractionState } from "@/types/translate";
 import { choiceGridClass } from "@/components/activities/choiceGrid";
@@ -24,6 +25,8 @@ type WordMeaningQuizProps = {
   isFinalItem?: boolean;
   interactionLocked?: boolean;
   pairs?: MatchingPair[];
+  /** Same key for every question in one exercise, so the correct slot keeps moving. */
+  sessionKey?: string;
   dictationStart?: number;
   onDictationStarted?: () => void;
   onResult?: (correct: boolean) => void;
@@ -37,6 +40,7 @@ export function WordMeaningQuiz({
   isFinalItem = false,
   interactionLocked = false,
   pairs = [],
+  sessionKey = "word-meaning",
   dictationStart = 0,
   onDictationStarted,
   onResult,
@@ -67,10 +71,11 @@ export function WordMeaningQuiz({
     void PremiumTTSManager.playSentence(english);
   };
 
+  const choiceOrder = useMemo(() => choiceSession(sessionKey), [sessionKey]);
   const options = useMemo(() => {
     if (item.mode !== "choice") return [];
-    return shuffleCards([...item.options]);
-  }, [item]);
+    return choiceOrder.order(item.options, (option) => option.id === item.correctId);
+  }, [choiceOrder, item]);
 
   useEffect(() => {
     scoredRef.current = false;

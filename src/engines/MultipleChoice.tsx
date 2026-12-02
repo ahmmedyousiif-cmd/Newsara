@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { createChoiceBalancer } from "@/lib/choiceOrder";
 import type { MultipleChoiceItem } from "@/types/exercise";
 
 type MultipleChoiceProps = {
@@ -20,6 +21,11 @@ export function MultipleChoice({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isCorrect, setIsCorrect] = useState(false);
+  const choiceOrder = useRef(createChoiceBalancer()).current;
+  const options = useMemo(
+    () => choiceOrder.order(item.options, (option) => option.id === item.correctId),
+    [choiceOrder, item],
+  );
 
   const handleSelect = (id: string) => {
     if (isSubmitted) return;
@@ -57,7 +63,7 @@ export function MultipleChoice({
       </div>
 
       <div className="mb-8 grid grid-cols-1 gap-3">
-        {item.options.map((opt) => {
+        {options.map((opt) => {
           let stateStyles =
             "bg-white border-[#EBE4DA] text-slate-700 hover:border-purple-300 hover:bg-purple-50/20";
 

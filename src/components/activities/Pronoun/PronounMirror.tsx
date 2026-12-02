@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { FeedbackSheet } from "@/components/activities/TranslateWord/FeedbackSheet";
@@ -8,6 +8,7 @@ import { LessonIntro } from "@/components/activities/LessonIntro";
 import { LessonTopBar } from "@/components/activities/WordMeaning/LessonTopBar";
 import { ExerciseCompletionCard } from "@/components/activities/SentenceBuild/ExerciseCompletionCard";
 import { encouragementForStep, formatArabicDate } from "@/lib/rewardCopy";
+import { createChoiceBalancer } from "@/lib/choiceOrder";
 import { recordExerciseResult } from "@/lib/learningProgress";
 import { playFinaleSound, playSuccessSound, playWrongSound, vibrateAnswerShift } from "@/lib/sounds";
 import { choiceGridClass, sentenceCardClass } from "@/components/activities/choiceGrid";
@@ -33,6 +34,11 @@ export function PronounMirror({ activity }: { activity: PronounActivity }) {
   const sentenceTimer = useRef<number | null>(null);
 
   const item = items[index];
+  const choiceOrder = useRef(createChoiceBalancer()).current;
+  const mirrors = useMemo(() => {
+    if (!item) return activity.mirrors;
+    return choiceOrder.order(activity.mirrors, (label) => label === item.correct);
+  }, [activity.mirrors, choiceOrder, item]);
 
   useEffect(() => {
     setDate(formatArabicDate());
@@ -224,8 +230,8 @@ export function PronounMirror({ activity }: { activity: PronounActivity }) {
               </div>
             </div>
 
-            <div dir="ltr" className={choiceGridClass(activity.mirrors.length)}>
-              {activity.mirrors.map((mirror) =>
+            <div dir="ltr" className={choiceGridClass(mirrors.length)}>
+              {mirrors.map((mirror) =>
                 picked === mirror ? (
                   <span key={mirror} aria-hidden className="inline-flex min-h-12 items-center px-4 text-lg font-extrabold opacity-0">
                     {mirror}
