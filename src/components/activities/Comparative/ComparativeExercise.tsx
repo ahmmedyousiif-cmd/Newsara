@@ -190,7 +190,11 @@ export function ComparativeExercise({ activity }: { activity: ComparativeActivit
                   type="button"
                   aria-label="استمع"
                   onClick={() =>
-                    speak(feedback === "SUCCESS" ? item.spoken : `${item.left}. ${item.adjective}. ${item.right}.`)
+                    speak(
+                      feedback === "SUCCESS"
+                        ? item.spoken
+                        : `${item.left} is ${shown} than ${item.right}.`,
+                    )
                   }
                   className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-apricot-deep active:scale-95 dark:text-apricot ${
                     speaking ? "bg-apricot/20" : ""
@@ -198,12 +202,9 @@ export function ComparativeExercise({ activity }: { activity: ComparativeActivit
                 >
                   <SpeakerIcon />
                 </button>
-                <div className="min-w-0 flex-1">
-                  <div className="grid grid-cols-2 gap-3">
-                    <SideCard label={item.left} onHear={() => speak(item.left)} />
-                    <SideCard label={item.right} onHear={() => speak(item.right)} />
-                  </div>
-                  <p className="mt-4 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-lg font-extrabold leading-none text-slate-900 dark:text-white">
+                <div className="min-w-0 flex-1 pt-2">
+                  <p className="flex flex-wrap items-center gap-x-1.5 gap-y-2 text-lg font-extrabold leading-none text-slate-900 dark:text-white">
+                    <SentenceWord text={item.left} onHear={() => speak(item.left)} />
                     <span>is</span>
                     <span className="relative inline-flex items-center justify-center">
                       <span aria-hidden className="invisible whitespace-nowrap px-0.5">
@@ -229,6 +230,7 @@ export function ComparativeExercise({ activity }: { activity: ComparativeActivit
                       </span>
                     </span>
                     <span>than</span>
+                    <span className="inline-flex items-center"><SentenceWord text={item.right} onHear={() => speak(item.right)} /><span>.</span></span>
                   </p>
                 </div>
               </div>
@@ -300,14 +302,14 @@ function PatternChip({
   );
 }
 
-function SideCard({ label, onHear }: { label: string; onHear: () => void }) {
+function SentenceWord({ text, onHear }: { text: string; onHear: () => void }) {
   return (
     <button
       type="button"
       onClick={onHear}
-      className="flex min-h-14 items-center justify-center rounded-2xl border border-card-border bg-card px-2 text-center text-base font-extrabold leading-tight text-foreground active:scale-95"
+      className="inline-flex min-h-12 items-center whitespace-nowrap text-lg font-extrabold leading-none text-slate-900 active:scale-95 dark:text-white"
     >
-      {label}
+      {text}
     </button>
   );
 }
