@@ -10,6 +10,7 @@ import { ExerciseCompletionCard } from "@/components/activities/SentenceBuild/Ex
 import { encouragementForStep, formatArabicDate } from "@/lib/rewardCopy";
 import { recordExerciseResult } from "@/lib/learningProgress";
 import { playFinaleSound, playSuccessSound, playWrongSound, vibrateAnswerShift } from "@/lib/sounds";
+import { choiceGridClass } from "@/components/activities/choiceGrid";
 import { PremiumTTSManager } from "@/utils/PremiumTTSManager";
 import type { ComparativeActivity, ComparativePattern } from "@/types/comparative";
 
@@ -56,14 +57,14 @@ export function ComparativeExercise({ activity }: { activity: ComparativeActivit
   const speak = (text: string) => {
     setSpeaking(true);
     window.setTimeout(() => setSpeaking(false), 900);
-    void PremiumTTSManager.playWord(text);
+    void PremiumTTSManager.playSentence(text);
   };
 
   const apply = (choice: ComparativePattern) => {
     if (!item || feedback || built) return;
     const text = choice === "er" ? item.erText : item.moreText;
     setBuilt(text);
-    void PremiumTTSManager.playWord(text);
+    void PremiumTTSManager.playSentence(text);
     const correct = choice === item.pattern;
     if (!firstMarkedRef.current) {
       firstMarkedRef.current = true;
@@ -237,20 +238,13 @@ export function ComparativeExercise({ activity }: { activity: ComparativeActivit
               </div>
             </div>
 
-            <div
-              dir="ltr"
-              className={`grid shrink-0 grid-cols-2 gap-y-8 px-6 ${index % 2 === 0 ? "mt-6" : "mt-14"}`}
-            >
-              {(["er", "more"] as const).map((pattern, spot) => {
-                const places =
-                  index % 2 === 0
-                    ? ["justify-self-start self-start", "justify-self-end self-end"]
-                    : ["justify-self-end self-start", "justify-self-start self-end"];
+            <div dir="ltr" className={choiceGridClass(2)}>
+              {(["er", "more"] as const).map((pattern) => {
                 const taken = chosenPattern === pattern;
                 return (
-                  <div key={pattern} className={places[spot]}>
+                  <div key={pattern} className="min-w-0">
                     {taken ? (
-                      <span aria-hidden className="inline-flex min-h-12 min-w-24" />
+                      <span aria-hidden className="block min-h-12 w-full" />
                     ) : (
                       <PatternChip
                         id={`${item.id}-${pattern}`}
@@ -306,7 +300,7 @@ function PatternChip({
       className={
         placed
           ? "inline-flex items-center whitespace-nowrap bg-transparent px-0.5 text-lg font-extrabold leading-none text-apricot-deep shadow-none active:scale-95 dark:text-apricot"
-          : "inline-flex min-h-12 min-w-24 items-center justify-center rounded-2xl border-2 border-b-4 border-[#EDD9BC] bg-card px-4 text-lg font-extrabold text-black active:scale-95 disabled:opacity-70 dark:border-white/10 dark:text-white"
+          : "flex h-full min-h-12 w-full items-center justify-center rounded-2xl border-2 border-b-4 border-[#EDD9BC] bg-card px-3 text-center text-lg font-extrabold text-black active:scale-95 disabled:opacity-70 dark:border-white/10 dark:text-white"
       }
     >
       {label}

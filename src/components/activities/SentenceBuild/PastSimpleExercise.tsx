@@ -8,6 +8,7 @@ import { playFinaleSound, playSuccessSound, playWrongSound, vibrateAnswerShift }
 import { encouragementForStep, formatArabicDate } from "@/lib/rewardCopy";
 import { normalizeAnswer } from "@/lib/typo";
 import type { SentenceBuildActivity, SentenceBuildItem } from "@/types/sentenceBuild";
+import { choiceGridClass } from "@/components/activities/choiceGrid";
 import { PremiumTTSManager } from "@/utils/PremiumTTSManager";
 import { LessonTopBar } from "@/components/activities/WordMeaning/LessonTopBar";
 import { LessonIntro } from "@/components/activities/LessonIntro";
@@ -118,7 +119,7 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
 
   const speak = (key: string, text: string) => {
     markSpeaking(key);
-    void PremiumTTSManager.playWord(text);
+    void PremiumTTSManager.playSentence(text);
   };
 
   const speakSentenceAfter = (text: string, delay: number) => {
@@ -388,7 +389,7 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
           <LayoutGroup id={item.id}>
             <div
               dir="ltr"
-              className={`mx-3 mt-3 flex min-h-20 shrink-0 flex-wrap content-start gap-2 rounded-2xl border-2 border-dashed px-3 py-2 ${
+              className={`mx-3 mt-4 flex min-h-20 shrink-0 flex-wrap content-start gap-2 rounded-2xl border-2 border-dashed px-3 py-2 ${
                 feedback === "SUCCESS"
                   ? "border-[#3D9A6A] bg-[#3D9A6A]/10"
                   : "border-[#F0C48A] bg-[#FFF3E4] dark:border-apricot/40 dark:bg-apricot/10"
@@ -409,23 +410,12 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
               ))}
             </div>
 
-            <div
-              dir="ltr"
-              className={`flex shrink-0 flex-wrap gap-2 px-4 ${
-                index % 2 === 0 ? "mt-3 justify-start" : "mt-10 justify-end"
-              }`}
-            >
+            <div dir="ltr" className={choiceGridClass(bank.length)}>
               {bank.map((token) => {
                 const taken = selectedIds.includes(token.id);
                 if (taken) {
                   return (
-                    <span
-                      key={token.id}
-                      aria-hidden
-                      className="inline-flex min-h-12 min-w-12 rounded-2xl border-2 border-transparent px-3 opacity-0"
-                    >
-                      {token.text}
-                    </span>
+                    <span key={token.id} aria-hidden className="block min-h-12 w-full" />
                   );
                 }
                 return (
@@ -493,7 +483,9 @@ function WordTile({
       onClick={onSelect}
       dir="ltr"
       aria-label={token.text}
-      className="inline-flex min-h-12 min-w-12 touch-manipulation items-center justify-center rounded-2xl border-2 border-b-4 px-3 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] text-lg font-extrabold leading-none text-black shadow-sm active:scale-95 dark:text-white"
+      className={`${
+        placed ? "inline-flex min-h-12 w-auto px-3" : "flex h-full min-h-12 w-full px-2 text-center"
+      } touch-manipulation items-center justify-center rounded-2xl border-2 border-b-4 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] text-lg font-extrabold leading-tight text-black shadow-sm active:scale-95 dark:text-white`}
     >
       {token.text}
     </motion.button>

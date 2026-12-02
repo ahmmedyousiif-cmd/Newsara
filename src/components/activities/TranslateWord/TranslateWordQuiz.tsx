@@ -12,6 +12,7 @@ import {
 } from "@/lib/sounds";
 import { gradeTypedAnswer, normalizeAnswer } from "@/lib/typo";
 import { shuffleCards } from "@/types/matching";
+import { choiceGridClass } from "@/components/activities/choiceGrid";
 import { PremiumTTSManager } from "@/utils/PremiumTTSManager";
 import type {
   InteractionState,
@@ -138,8 +139,8 @@ export function TranslateWordQuiz({
   };
 
   const speakEnglish = (text: string) => {
-    const spoken = text.replace(/[.,!?()]/g, "").trim();
-    if (spoken) void PremiumTTSManager.playWord(spoken);
+    const spoken = text.replace(/\s+/g, " ").trim();
+    if (spoken) void PremiumTTSManager.playSentence(spoken);
   };
 
   const handleSelectBankWord = (word: BankWord) => {
@@ -201,7 +202,7 @@ export function TranslateWordQuiz({
       else playSuccessSound();
       const spoken = correctDisplay;
       sentenceTimer.current = window.setTimeout(() => {
-        void PremiumTTSManager.playWord(spoken);
+        void PremiumTTSManager.playSentence(spoken);
       }, 160);
       onResult?.(true);
     } else {
@@ -257,10 +258,8 @@ export function TranslateWordQuiz({
 
         <LayoutGroup id={`quiz-${item.id}`}>
           <div
-            className={`flex min-h-[28vh] flex-1 flex-col items-center gap-6 ${
-              item.mode === "vertical-choice"
-                ? "justify-start pt-2"
-                : "justify-center"
+            className={`flex min-h-0 flex-col items-center pt-2 ${
+              item.mode === "vertical-choice" ? "justify-start" : ""
             }`}
           >
             <p
@@ -271,7 +270,7 @@ export function TranslateWordQuiz({
             </p>
 
             {item.mode === "text-input" ? (
-              <div className="relative w-full max-w-sm">
+              <div className="relative mt-8 w-full max-w-sm">
                 <input
                   ref={inputRef}
                   type="text"
@@ -325,7 +324,7 @@ export function TranslateWordQuiz({
               <div
                 dir="ltr"
                 aria-hidden={selectedWords.length === 0}
-                className={`flex min-h-14 w-full max-w-sm flex-wrap items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-card-border bg-card/60 px-3 py-3 transition-opacity duration-200 ease-out ${
+                className={`mt-8 flex min-h-14 w-full max-w-sm flex-wrap items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-card-border bg-card/60 px-3 py-3 transition-opacity duration-200 ease-out ${
                   selectedWords.length === 0 ? "opacity-40" : "opacity-100"
                 }`}
               >
@@ -352,7 +351,7 @@ export function TranslateWordQuiz({
             {item.mode === "vertical-choice" ? (
               <div
                 dir="ltr"
-                className="flex w-full max-w-sm flex-col gap-3 pt-2"
+                className={choiceGridClass(verticalOptions.length, false)}
                 role="listbox"
                 aria-label="خيارات الإجابة"
               >
@@ -370,7 +369,7 @@ export function TranslateWordQuiz({
                       aria-selected={selected}
                       disabled={locked}
                       onClick={() => handleSelectVertical(opt.id)}
-                      className={`flex min-h-14 w-full touch-manipulation select-none items-center justify-center rounded-2xl border-2 border-b-4 px-4 text-lg font-extrabold transition-[transform,background-color,border-color,box-shadow,opacity] duration-150 ease-out active:scale-[0.98] disabled:cursor-not-allowed ${
+                      className={`flex h-full min-h-14 w-full touch-manipulation select-none items-center justify-center rounded-2xl border-2 border-b-4 px-2 text-center text-lg font-extrabold leading-tight transition-[transform,background-color,border-color,box-shadow,opacity] duration-150 ease-out active:scale-[0.98] disabled:cursor-not-allowed ${
                         selected
                           ? "border-[#1CB0F6] bg-[#DDF4FF] text-black shadow-[0_0_0_2px_rgba(28,176,246,0.28)] dark:border-[#1CB0F6] dark:bg-[#1A3A4A] dark:text-white"
                           : "border-card-border bg-card text-black hover:border-apricot/60 dark:text-white dark:hover:bg-[#25373F]"
@@ -385,10 +384,7 @@ export function TranslateWordQuiz({
           </div>
 
           {item.mode === "word-bank" ? (
-            <div
-              dir="ltr"
-              className="mt-2 flex min-h-[22vh] flex-wrap content-start justify-center gap-2 py-3"
-            >
+            <div dir="ltr" className={choiceGridClass(bankOrder.length, false)}>
               {bankOrder.map((word) => {
                 const taken = selectedIds.includes(word.id);
                 if (taken) {
@@ -398,6 +394,7 @@ export function TranslateWordQuiz({
                       id={word.id}
                       text={word.text}
                       ghost
+                      fill
                     />
                   );
                 }
@@ -416,6 +413,7 @@ export function TranslateWordQuiz({
                     disabled={locked}
                     reviewStep={step}
                     reviewBank
+                    fill
                     onTap={() => handleSelectBankWord(word)}
                   />
                 );

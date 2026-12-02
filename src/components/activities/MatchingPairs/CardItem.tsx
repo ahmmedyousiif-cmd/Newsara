@@ -30,7 +30,7 @@ export function CardItem({
       onClick={() => onSelect(item)}
       disabled={(isMatched && item.type === "ar") || isCelebrating}
       dir={item.type === "en" ? "ltr" : "rtl"}
-      className={`flex min-h-16 w-full items-center justify-center rounded-2xl border-2 px-3 py-3.5 text-xl font-extrabold shadow-sm transition-all duration-200 sm:min-h-[4.5rem] sm:text-2xl ${
+      className={`flex min-h-16 w-full items-center justify-center rounded-2xl border-2 px-3 py-3.5 text-center text-xl font-extrabold leading-tight shadow-sm transition-all duration-200 sm:min-h-[4.5rem] sm:text-2xl ${
         isCelebrating
           ? "animate-match-jump border-[#58CC02] bg-[#58CC02]/25 text-[#2f7a52] dark:text-[#58CC02]"
           : isMatched

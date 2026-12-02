@@ -115,9 +115,15 @@ class PremiumTTSManagerImpl {
     void this.playWord(text);
   }
 
+  /** Speak a full English sentence, never a single sliced word. */
+  playSentence(sentence: string): Promise<void> {
+    const text = sentence.replace(/\s+/g, " ").trim();
+    return this.playWord(text);
+  }
+
   async playWord(word: string, options: PlayOptions = {}): Promise<void> {
     if (typeof window === "undefined") return;
-    const text = word.trim();
+    const text = word.replace(/\s+/g, " ").trim();
     if (!text) return;
 
     const generation = ++this.playGeneration;

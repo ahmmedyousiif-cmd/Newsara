@@ -12,6 +12,7 @@ import { takeRotatingDictation } from "@/lib/lessonRounds";
 import { shuffleCards, type MatchingPair } from "@/types/matching";
 import type { DictationItem, WordMeaningItem } from "@/types/meaning";
 import type { InteractionState } from "@/types/translate";
+import { choiceGridClass } from "@/components/activities/choiceGrid";
 import { PremiumTTSManager } from "@/utils/PremiumTTSManager";
 import { DictationQuiz } from "./DictationQuiz";
 import { LessonTopBar } from "./LessonTopBar";
@@ -63,7 +64,7 @@ export function WordMeaningQuiz({
   const speakEnglish = (pairId: string) => {
     const english =
       pairs.find((pair) => pair.pairId === pairId)?.en ?? item.promptEn;
-    void PremiumTTSManager.playWord(english);
+    void PremiumTTSManager.playSentence(english);
   };
 
   const options = useMemo(() => {
@@ -85,7 +86,7 @@ export function WordMeaningQuiz({
   useEffect(() => {
     if (interactionLocked) return;
     const timer = window.setTimeout(() => {
-      void PremiumTTSManager.playWord(item.promptEn);
+      void PremiumTTSManager.playSentence(item.promptEn);
     }, 280);
     return () => window.clearTimeout(timer);
   }, [item.promptEn, interactionLocked]);
@@ -124,7 +125,7 @@ export function WordMeaningQuiz({
       if (sentenceTimer.current) window.clearTimeout(sentenceTimer.current);
       const spoken = item.promptEn;
       sentenceTimer.current = window.setTimeout(() => {
-        void PremiumTTSManager.playWord(spoken);
+        void PremiumTTSManager.playSentence(spoken);
       }, 160);
     } else {
       if (sentenceTimer.current) window.clearTimeout(sentenceTimer.current);
@@ -186,7 +187,7 @@ export function WordMeaningQuiz({
           {instruction}
         </h2>
 
-        <div className="flex min-h-0 flex-1 flex-col items-center justify-start gap-6 pt-2">
+        <div className="flex min-h-0 flex-1 flex-col items-center justify-start pt-2">
           <div dir="ltr" className="flex items-center justify-center gap-3">
             <button
               type="button"
@@ -194,7 +195,7 @@ export function WordMeaningQuiz({
               data-review-listen={item.id}
               aria-label="استمع إلى الكلمة"
               onClick={() => {
-                void PremiumTTSManager.playWord(item.promptEn);
+                void PremiumTTSManager.playSentence(item.promptEn);
               }}
               className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-apricot/35 transition-transform active:scale-95 dark:text-apricot/30"
             >
@@ -212,7 +213,7 @@ export function WordMeaningQuiz({
               type="button"
               dir="ltr"
               onClick={() => {
-                void PremiumTTSManager.playWord(item.promptEn);
+                void PremiumTTSManager.playSentence(item.promptEn);
               }}
               className="text-center text-4xl font-extrabold tracking-tight text-black active:scale-95 sm:text-5xl dark:text-white"
             >
@@ -220,7 +221,7 @@ export function WordMeaningQuiz({
             </button>
           </div>
           {item.mode === "choice" && item.layout === "horizontal" ? (
-            <div className="flex min-h-0 w-full max-w-sm flex-1 flex-col">
+            <div className="mt-8 flex min-h-0 w-full max-w-sm flex-1 flex-col">
               <div
                 dir="rtl"
                 className="flex min-h-16 w-full items-center justify-center rounded-2xl border-2 border-dashed border-[#EDD9BC] bg-card px-4 dark:border-white/15"
@@ -242,7 +243,7 @@ export function WordMeaningQuiz({
               </div>
               <div
                 dir="rtl"
-                className="mt-14 flex w-full gap-3"
+                className={choiceGridClass(options.length, false)}
                 role="listbox"
                 aria-label="اختر معنى الكلمة"
               >
@@ -262,7 +263,7 @@ export function WordMeaningQuiz({
                         speakEnglish(option.id);
                         setSelectedId(option.id);
                       }}
-                      className={`flex min-h-14 min-w-0 flex-1 touch-manipulation items-center justify-center rounded-2xl border-2 border-b-4 px-1 text-base font-extrabold leading-5 transition-[transform,background-color,border-color,opacity] duration-200 ease-out active:scale-95 disabled:cursor-not-allowed ${
+                      className={`flex h-full min-h-14 w-full touch-manipulation items-center justify-center rounded-2xl border-2 border-b-4 px-2 text-center text-base font-extrabold leading-5 transition-[transform,background-color,border-color,opacity] duration-200 ease-out active:scale-95 disabled:cursor-not-allowed ${
                         selected
                           ? "border-dashed border-[#EDD9BC] bg-transparent text-transparent shadow-none dark:border-white/15"
                           : "border-card-border bg-card text-black dark:text-white"
@@ -277,7 +278,7 @@ export function WordMeaningQuiz({
           ) : item.mode === "choice" ? (
             <div
               dir="rtl"
-              className="flex w-full max-w-sm flex-col gap-3"
+              className={choiceGridClass(options.length, false)}
               role="listbox"
               aria-label="اختر معنى الكلمة"
             >
@@ -299,7 +300,7 @@ export function WordMeaningQuiz({
                         prev === option.id ? null : option.id,
                       );
                     }}
-                    className={`flex min-h-14 w-full touch-manipulation items-center justify-center rounded-2xl border-2 border-b-4 px-4 text-2xl font-extrabold transition-[transform,background-color,border-color,box-shadow] duration-150 ease-out active:scale-[0.98] disabled:cursor-not-allowed ${
+                    className={`flex h-full min-h-14 w-full touch-manipulation items-center justify-center rounded-2xl border-2 border-b-4 px-2 text-center text-lg font-extrabold leading-tight transition-[transform,background-color,border-color,box-shadow] duration-150 ease-out active:scale-[0.98] disabled:cursor-not-allowed ${
                       selected
                         ? "border-[#1CB0F6] bg-[#DDF4FF] text-black shadow-[0_0_0_2px_rgba(28,176,246,0.28)] dark:border-[#1CB0F6] dark:bg-[#1A3A4A] dark:text-white"
                         : "border-card-border bg-card text-black hover:border-apricot/60 dark:text-white dark:hover:bg-[#25373F]"
@@ -326,7 +327,7 @@ export function WordMeaningQuiz({
               data-review="typed"
               data-review-answer={item.answerAr}
               aria-label="اكتب معنى الكلمة بالعربية"
-              className="w-full max-w-sm touch-manipulation rounded-2xl border-2 border-b-4 border-card-border bg-card px-4 py-3.5 text-center text-2xl font-extrabold text-black outline-none placeholder:text-base placeholder:font-bold placeholder:text-slate-400 focus:border-[#1CB0F6] disabled:opacity-60 dark:text-white dark:placeholder:text-slate-500"
+              className="mt-8 w-full max-w-sm touch-manipulation rounded-2xl border-2 border-b-4 border-card-border bg-card px-4 py-3.5 text-center text-2xl font-extrabold text-black outline-none placeholder:text-base placeholder:font-bold placeholder:text-slate-400 focus:border-[#1CB0F6] disabled:opacity-60 dark:text-white dark:placeholder:text-slate-500"
             />
           )}
         </div>

@@ -86,14 +86,12 @@ export function MatchingPairsContainer({
   );
 
   const handleCardClick = (item: MatchCard) => {
+    if (item.type === "en") {
+      const word = item.text.trim();
+      if (word) void PremiumTTSManager.playSentence(word);
+    }
+
     if (interactionLocked) return;
-
-    const english =
-      item.type === "en"
-        ? item.text
-        : wordSet.pairs.find((pair) => pair.pairId === item.pairId)?.en;
-    if (english) void PremiumTTSManager.playWord(english);
-
     if (isFinished) return;
     if (matchedIds.includes(item.id)) return;
     if (celebratingIds.includes(item.id)) return;
@@ -171,16 +169,16 @@ export function MatchingPairsContainer({
 
       <h2
         dir="rtl"
-        className="mt-4 mb-5 text-center text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl"
+        className="mt-4 text-center text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl"
       >
         {instruction}
       </h2>
 
       <div
-        className="grid flex-1 grid-cols-2 content-start items-start gap-3 py-1"
+        className="mt-8 grid flex-1 grid-cols-2 content-start items-stretch gap-3 py-1"
         dir="ltr"
       >
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-3">
           {enItems.map((item) => (
             <CardItem
               key={item.id}
@@ -194,7 +192,7 @@ export function MatchingPairsContainer({
           ))}
         </div>
 
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-3">
           {arItems.map((item) => (
             <CardItem
               key={item.id}

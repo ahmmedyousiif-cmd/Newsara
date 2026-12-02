@@ -11,6 +11,7 @@ import { formatArabicDate, encouragementForStep } from "@/lib/rewardCopy";
 import { recordExerciseResult } from "@/lib/learningProgress";
 import { playFinaleSound, playSuccessSound, playWrongSound, vibrateAnswerShift } from "@/lib/sounds";
 import { normalizeAnswer } from "@/lib/typo";
+import { choiceGridClass } from "@/components/activities/choiceGrid";
 import { PremiumTTSManager } from "@/utils/PremiumTTSManager";
 import type { PastFormActivity, PastFormItem } from "@/types/pastForm";
 
@@ -122,7 +123,7 @@ export function PastFormChoice({ activity }: { activity: PastFormActivity }) {
 
   const speak = (key: string, text: string) => {
     markSpeaking(key);
-    void PremiumTTSManager.playWord(text);
+    void PremiumTTSManager.playSentence(text);
   };
 
   const speakSentenceAfter = (text: string, delay: number) => {
@@ -363,29 +364,13 @@ export function PastFormChoice({ activity }: { activity: PastFormActivity }) {
             </div>
           </div>
 
-            <div
-              dir="ltr"
-              className={`grid shrink-0 grid-cols-2 gap-x-6 gap-y-5 px-5 ${
-                index % 3 === 1 ? "mt-12" : index % 3 === 2 ? "mt-8" : "mt-4"
-              }`}
-            >
-              {bank.map((token, spot) => {
-                const places = [
-                  ["justify-self-start", "justify-self-end self-end", "col-span-2 justify-self-start ps-14"],
-                  ["justify-self-end", "justify-self-start self-end", "col-span-2 justify-self-end pe-10"],
-                  ["self-end justify-self-start", "col-span-2 justify-self-end", "justify-self-start"],
-                ];
-                const place = places[index % 3][spot] ?? "justify-self-start";
+            <div dir="ltr" className={choiceGridClass(bank.length)}>
+              {bank.map((token) => {
                 const taken = selectedId === token.id;
                 return (
-                  <div key={token.id} className={place}>
+                  <div key={token.id} className="min-w-0">
                     {taken ? (
-                      <span
-                        aria-hidden
-                        className="inline-flex min-h-12 items-center px-2 text-lg font-extrabold opacity-0"
-                      >
-                        {token.text}
-                      </span>
+                      <span aria-hidden className="block min-h-12 w-full" />
                     ) : (
                       <ChoiceTile
                         token={token}
@@ -455,8 +440,8 @@ function ChoiceTile({
           ? `inline-flex items-center whitespace-nowrap border-0 bg-transparent px-px py-0 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] text-lg font-extrabold leading-none text-slate-900 shadow-none active:scale-95 dark:text-white ${
               speaking ? "rounded-lg bg-apricot/20" : ""
             }`
-          : `inline-flex min-h-12 touch-manipulation items-center justify-center rounded-2xl border-2 border-b-4 px-2 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] text-lg font-extrabold leading-none text-black shadow-sm active:scale-95 dark:text-white ${
-              wide ? "min-w-0 flex-1" : "min-w-12"
+          : `flex h-full min-h-12 w-full touch-manipulation items-center justify-center rounded-2xl border-2 border-b-4 px-2 text-center font-[family-name:var(--font-cairo-family),Cairo,sans-serif] text-lg font-extrabold leading-tight text-black shadow-sm active:scale-95 dark:text-white ${
+              wide ? "min-w-0" : ""
             }`
       }
     >

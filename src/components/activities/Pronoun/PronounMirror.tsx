@@ -9,6 +9,7 @@ import { ExerciseCompletionCard } from "@/components/activities/SentenceBuild/Ex
 import { encouragementForStep, formatArabicDate } from "@/lib/rewardCopy";
 import { recordExerciseResult } from "@/lib/learningProgress";
 import { playFinaleSound, playSuccessSound, playWrongSound, vibrateAnswerShift } from "@/lib/sounds";
+import { choiceGridClass } from "@/components/activities/choiceGrid";
 import { PremiumTTSManager } from "@/utils/PremiumTTSManager";
 import type { PronounActivity } from "@/types/pronoun";
 
@@ -56,7 +57,7 @@ export function PronounMirror({ activity }: { activity: PronounActivity }) {
   const speak = (text: string) => {
     setSpeaking(true);
     window.setTimeout(() => setSpeaking(false), 900);
-    void PremiumTTSManager.playWord(text);
+    void PremiumTTSManager.playSentence(text);
   };
 
   const choose = (mirror: string) => {
@@ -161,7 +162,7 @@ export function PronounMirror({ activity }: { activity: PronounActivity }) {
                 <button
                   type="button"
                   aria-label="استمع"
-                  onClick={() => speak(item.spoken)}
+                  onClick={() => speak(item.source)}
                   className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-apricot-deep active:scale-95 dark:text-apricot ${
                     speaking ? "bg-apricot/20" : ""
                   }`}
@@ -191,21 +192,10 @@ export function PronounMirror({ activity }: { activity: PronounActivity }) {
               </div>
             </div>
 
-            <div
-              dir="ltr"
-              className={`grid shrink-0 grid-cols-2 gap-x-8 gap-y-5 px-6 ${
-                index % 3 === 1 ? "mt-12" : "mt-6"
-              }`}
-            >
-              {activity.mirrors.map((mirror, spot) => {
-                const places = [
-                  ["justify-self-start", "self-end justify-self-end", "col-span-2 justify-self-start ps-16"],
-                  ["justify-self-end", "justify-self-start", "col-span-2 justify-self-end pe-8"],
-                  ["self-end justify-self-start", "justify-self-end", "col-span-2 justify-self-start ps-6"],
-                ];
-                const place = places[index % 3][spot] ?? "justify-self-start";
-                return picked === mirror ? (
-                  <span key={mirror} aria-hidden className={`inline-flex min-h-12 min-w-16 ${place}`} />
+            <div dir="ltr" className={choiceGridClass(activity.mirrors.length)}>
+              {activity.mirrors.map((mirror) =>
+                picked === mirror ? (
+                  <span key={mirror} aria-hidden className="min-h-12 w-full" />
                 ) : (
                   <MirrorChip
                     key={mirror}
@@ -213,14 +203,13 @@ export function PronounMirror({ activity }: { activity: PronounActivity }) {
                     label={mirror}
                     placed={false}
                     disabled={Boolean(feedback || picked)}
-                    className={place}
                     onSelect={() => {
                       speak(mirror);
                       choose(mirror);
                     }}
                   />
-                );
-              })}
+                ),
+              )}
             </div>
           </LayoutGroup>
         </motion.div>
@@ -268,7 +257,7 @@ function MirrorChip({
       className={
         placed
           ? "inline-flex items-center bg-transparent px-1 text-lg font-extrabold leading-none text-apricot-deep shadow-none active:scale-95 dark:text-apricot"
-          : `inline-flex min-h-12 min-w-16 items-center justify-center rounded-2xl border-2 border-b-4 border-[#EDD9BC] bg-card px-4 text-lg font-extrabold text-black active:scale-95 disabled:opacity-70 dark:border-white/10 dark:text-white ${className}`
+          : `flex h-full min-h-12 w-full items-center justify-center rounded-2xl border-2 border-b-4 border-[#EDD9BC] bg-card px-3 text-center text-lg font-extrabold text-black active:scale-95 disabled:opacity-70 dark:border-white/10 dark:text-white ${className}`
       }
     >
       {label}

@@ -75,7 +75,7 @@ export function DictationQuiz({
       else playSuccessSound();
       const spoken = item.answerEn;
       sentenceTimer.current = window.setTimeout(() => {
-        void PremiumTTSManager.playWord(spoken);
+        void PremiumTTSManager.playSentence(spoken);
       }, 160);
     } else {
       playWrongSound();
