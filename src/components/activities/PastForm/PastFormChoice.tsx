@@ -287,11 +287,12 @@ export function PastFormChoice({ activity }: { activity: PastFormActivity }) {
           exit={{ opacity: 0, y: -14 }}
           transition={{ duration: 0.32, ease: "easeOut" }}
         >
+          <LayoutGroup id={item.id}>
           <div
             dir="ltr"
             className={`mx-3 mt-4 rounded-2xl border border-[#EDD9BC] bg-[#FFFDF8] px-2 py-3 shadow-sm dark:border-white/10 dark:bg-white/5 ${
               index > 0 ? "animate-question-shift" : ""
-            }`}
+            } ${shake ? "animate-shake" : ""}`}
           >
             <div className="flex items-start">
               <button
@@ -310,7 +311,7 @@ export function PastFormChoice({ activity }: { activity: PastFormActivity }) {
                   line.length === 0 ? null : (
                     <div
                       key={`${item.id}-line-${lineIndex}`}
-                      className={`flex flex-nowrap items-center gap-x-0.5 leading-none ${
+                      className={`flex flex-wrap items-center gap-x-0.5 gap-y-2 leading-none ${
                         lineIndex === 1 ? "mt-3.5" : ""
                       }`}
                     >
@@ -320,9 +321,22 @@ export function PastFormChoice({ activity }: { activity: PastFormActivity }) {
                           return (
                             <span
                               key={`${item.id}-blank`}
-                              className="mx-1 inline-block min-w-8 border-b-2 border-dashed border-[#E8893A] text-lg leading-none text-transparent"
+                              data-review="blank"
+                              className="mx-1 inline-flex min-h-12 min-w-12 items-center justify-center"
                             >
-                              ____
+                              {selected ? (
+                                <ChoiceTile
+                                  token={selected}
+                                  placed
+                                  palette={palette}
+                                  speaking={speaking === selected.id}
+                                  onSelect={removeToken}
+                                />
+                              ) : (
+                                <span className="inline-block min-w-10 border-b-2 border-dashed border-[#E8893A] text-lg leading-none text-transparent">
+                                  ____
+                                </span>
+                              )}
                             </span>
                           );
                         }
@@ -346,26 +360,6 @@ export function PastFormChoice({ activity }: { activity: PastFormActivity }) {
               </div>
             </div>
           </div>
-
-          <LayoutGroup id={item.id}>
-            <div
-              dir="ltr"
-              className={`mx-3 mt-3 flex min-h-20 shrink-0 flex-wrap content-start gap-2 rounded-2xl border-2 border-dashed px-3 py-2 ${
-                feedback === "SUCCESS"
-                  ? "border-[#3D9A6A] bg-[#3D9A6A]/10"
-                  : "border-[#F0C48A] bg-[#FFF3E4] dark:border-apricot/40 dark:bg-apricot/10"
-              } ${shake ? "animate-shake" : ""}`}
-            >
-              {selected ? (
-                <ChoiceTile
-                  token={selected}
-                  placed
-                  palette={palette}
-                  speaking={speaking === selected.id}
-                  onSelect={removeToken}
-                />
-              ) : null}
-            </div>
 
             <div dir="ltr" className="mt-3 flex shrink-0 flex-row flex-wrap gap-2 px-3">
               {bank.map((token) => {
