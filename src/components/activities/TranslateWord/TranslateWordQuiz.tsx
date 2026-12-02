@@ -258,7 +258,7 @@ export function TranslateWordQuiz({
 
         <LayoutGroup id={`quiz-${item.id}`}>
           <div
-            className={`flex min-h-0 flex-col items-center pt-2 ${
+            className={`flex min-h-0 w-full flex-1 flex-col items-center pt-2 ${
               item.mode === "vertical-choice" ? "justify-start" : ""
             }`}
           >
@@ -421,7 +421,7 @@ export function TranslateWordQuiz({
         </LayoutGroup>
 
         {!feedbackState ? (
-          <div className="relative z-[30] mt-auto shrink-0 pb-2 pt-3">
+          <div className="relative z-[30] shrink-0 pb-2 pt-3">
             <button
               type="button"
               data-review="check"

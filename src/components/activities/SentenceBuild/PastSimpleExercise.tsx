@@ -389,7 +389,7 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
           <LayoutGroup id={item.id}>
             <div
               dir="ltr"
-              className={`mx-3 mt-4 flex min-h-20 shrink-0 flex-wrap content-start gap-2 rounded-2xl border-2 border-dashed px-3 py-2 ${
+              className={`mx-3 mt-8 flex min-h-20 shrink-0 flex-wrap content-start gap-2 rounded-2xl border-2 border-dashed px-3 py-2 ${
                 feedback === "SUCCESS"
                   ? "border-[#3D9A6A] bg-[#3D9A6A]/10"
                   : "border-[#F0C48A] bg-[#FFF3E4] dark:border-apricot/40 dark:bg-apricot/10"

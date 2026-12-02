@@ -333,7 +333,7 @@ export function WordMeaningQuiz({
         </div>
 
         {!feedbackState ? (
-          <div className="relative z-[30] mt-auto shrink-0 pb-2 pt-3">
+          <div className="relative z-[30] shrink-0 pb-2 pt-3">
             <button
               type="button"
               data-review="check"

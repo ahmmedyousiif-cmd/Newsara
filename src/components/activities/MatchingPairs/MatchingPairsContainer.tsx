@@ -174,8 +174,9 @@ export function MatchingPairsContainer({
         {instruction}
       </h2>
 
+      <div aria-hidden className="min-h-8 flex-1" />
       <div
-        className="mt-8 grid flex-1 grid-cols-2 content-start items-stretch gap-3 py-1"
+        className="mb-6 grid shrink-0 grid-cols-2 content-start items-stretch gap-3"
         dir="ltr"
       >
         <div className="flex flex-col gap-3">
