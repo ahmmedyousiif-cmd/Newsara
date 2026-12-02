@@ -1,0 +1,32 @@
+{
+  "id": "pronoun-mirror",
+  "lessonName": "Pronouns",
+  "titleAr": "الضمائر",
+  "mirrors": ["He", "She", "It"],
+  "items": [
+    {
+      "id": "prn-ali",
+      "source": "Ali is a boy.",
+      "rest": "is a boy.",
+      "correct": "He",
+      "spoken": "He is a boy.",
+      "translationAr": "هو ولد."
+    },
+    {
+      "id": "prn-sara",
+      "source": "Sara is a girl.",
+      "rest": "is a girl.",
+      "correct": "She",
+      "spoken": "She is a girl.",
+      "translationAr": "هي بنت."
+    },
+    {
+      "id": "prn-book",
+      "source": "The book is new.",
+      "rest": "is new.",
+      "correct": "It",
+      "spoken": "It is new.",
+      "translationAr": "إنه جديد."
+    }
+  ]
+}

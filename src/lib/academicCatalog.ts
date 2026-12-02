@@ -3,10 +3,12 @@ import drinksJson from "../../content/activities/drinks-matching.json";
 import pastSimpleJson from "../../content/activities/past-simple-affirmative.json";
 import pastFormJson from "../../content/activities/choose-past-form.json";
 import comparativeJson from "../../content/activities/comparative-adjectives.json";
+import pronounJson from "../../content/activities/pronoun-mirror.json";
 import type { MatchingActivity } from "@/types/matching";
 import type { SentenceBuildActivity } from "@/types/sentenceBuild";
 import type { PastFormActivity } from "@/types/pastForm";
 import type { ComparativeActivity } from "@/types/comparative";
+import type { PronounActivity } from "@/types/pronoun";
 
 export type AcademicExercise = {
   id: string;
@@ -87,6 +89,7 @@ const drinks = drinksJson as MatchingActivity;
 const pastSimple = pastSimpleJson as SentenceBuildActivity;
 const pastForm = pastFormJson as PastFormActivity;
 const comparative = comparativeJson as ComparativeActivity;
+const pronoun = pronounJson as PronounActivity;
 
 const EXERCISES: Record<string, AcademicExercise> = {
   [drinks.id]: {
@@ -116,6 +119,13 @@ const EXERCISES: Record<string, AcademicExercise> = {
     titleAr: comparative.titleAr,
     titleEn: comparative.lessonName,
     summaryAr: "المقارنة بين اثنين",
+  },
+  [pronoun.id]: {
+    id: pronoun.id,
+    href: "/lesson/5",
+    titleAr: pronoun.titleAr,
+    titleEn: pronoun.lessonName,
+    summaryAr: "الضمائر",
   },
 };
 

@@ -11,6 +11,9 @@ import pastFormJson from "../../../../content/activities/choose-past-form.json";
 import { ComparativeExercise } from "@/components/activities/Comparative/ComparativeExercise";
 import type { ComparativeActivity } from "@/types/comparative";
 import comparativeJson from "../../../../content/activities/comparative-adjectives.json";
+import { PronounMirror } from "@/components/activities/Pronoun/PronounMirror";
+import type { PronounActivity } from "@/types/pronoun";
+import pronounJson from "../../../../content/activities/pronoun-mirror.json";
 
 import pastSimpleJson from "../../../../content/activities/past-simple-affirmative.json";
 
@@ -18,17 +21,26 @@ const activity = activityJson as MatchingActivity;
 const pastSimple = pastSimpleJson as SentenceBuildActivity;
 const pastForm = pastFormJson as PastFormActivity;
 const comparative = comparativeJson as ComparativeActivity;
+const pronoun = pronounJson as PronounActivity;
 
 type LessonPageProps = {
   params: Promise<{ id: string }>;
 };
 
 export function generateStaticParams() {
-  return [{ id: "1" }, { id: "2" }, { id: "3" }, { id: "4" }];
+  return [{ id: "1" }, { id: "2" }, { id: "3" }, { id: "4" }, { id: "5" }];
 }
 
 async function LessonContent({ params }: LessonPageProps) {
   const { id } = await params;
+
+  if (id === "5") {
+    return (
+      <div className="relative flex min-h-dvh flex-1 flex-col overflow-hidden bg-cream-soft dark:bg-[#131F24]">
+        <PronounMirror activity={pronoun} />
+      </div>
+    );
+  }
 
   if (id === "4") {
     return (
