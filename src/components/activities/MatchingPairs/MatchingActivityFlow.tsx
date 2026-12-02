@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { LessonIntro } from "@/components/activities/LessonIntro";
 import { MatchingPairsContainer } from "./MatchingPairsContainer";
 import { WordMeaningQuiz } from "@/components/activities/WordMeaning/WordMeaningQuiz";
 import { RewardScreen } from "@/components/reward/RewardScreen";
@@ -68,7 +67,6 @@ export function MatchingActivityFlow({ activity }: MatchingActivityFlowProps) {
   const totalPairs = pairs.length;
   const totalQuestions = totalPairs + meaningItems.length;
 
-  const [started, setStarted] = useState(false);
   const [boardSeed, setBoardSeed] = useState("board");
   const [stage, setStage] = useState<number[]>([0]);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -240,7 +238,6 @@ export function MatchingActivityFlow({ activity }: MatchingActivityFlowProps) {
     setIncomingActive(false);
     setCurrentIndex(0);
     setStage([0]);
-    setStarted(true);
   }, []);
 
   const handleNextLesson = useCallback(() => {
@@ -252,34 +249,6 @@ export function MatchingActivityFlow({ activity }: MatchingActivityFlowProps) {
       <div className="flex min-h-full items-center justify-center text-slate-500">
         لا توجد مجموعات
       </div>
-    );
-  }
-
-  if (!started) {
-    return (
-      <LessonIntro
-        titleAr="أهم المفردات"
-        titleEn="Key Vocabulary"
-        onStart={() => setStarted(true)}
-        cards={[
-          {
-            step: "١. الفكرة",
-            title: "الكلمة ومعناها",
-            body: "كل كلمة إنجليزية لها معنى بالعربية. نتعلمهما معاً حتى نعرف الكلمة حين نراها.",
-          },
-          {
-            step: "٢. الطريقة",
-            title: "كيف نطابق؟",
-            body: "اضغط الكلمة الإنجليزية، ثم اضغط معناها العربي.\nإذا كانا صديقين يتحركان معاً.\nإذا أخطأت، جرّب مرة أخرى بهدوء.",
-            example: "water  =  ماء",
-          },
-          {
-            step: "٣. الاستماع",
-            title: "اسمع ثم طابق",
-            body: "الضغط على الكلمة الإنجليزية ينطقها. استمع، ثم اختر المعنى الصحيح.",
-          },
-        ]}
-      />
     );
   }
 
