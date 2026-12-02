@@ -285,42 +285,46 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
         >
           <div
             dir="ltr"
-            className={`mx-3 mt-3 flex flex-wrap items-center gap-x-0.5 gap-y-0 rounded-2xl border border-[#EDD9BC] bg-[#FFFDF8] px-2 py-1.5 shadow-sm dark:border-white/10 dark:bg-white/5 ${
+            className={`mx-3 mt-3 rounded-2xl border border-[#EDD9BC] bg-[#FFFDF8] px-2 py-1.5 shadow-sm dark:border-white/10 dark:bg-white/5 ${
               index > 0 ? "animate-question-shift" : ""
             }`}
           >
-            <button
-              type="button"
-              data-review="listen"
-              data-review-listen={item.id}
-              aria-label="استمع إلى الجملة"
-              onClick={() => speak("sentence", item.spoken)}
-              className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-apricot-deep transition-transform active:scale-95 dark:text-apricot ${
-                speaking === "sentence" ? "bg-apricot/20" : ""
-              }`}
-            >
-              <SpeakerIcon large />
-            </button>
-            {promptParts(item.prompt).map((part, partIndex) =>
-              part.trim() ? (
-                <button
-                  key={`${item.id}-prompt-${partIndex}`}
-                  type="button"
-                  dir="ltr"
-                  onClick={() =>
-                    speak(`prompt-${partIndex}`, spokenWord(part))
-                  }
-                  className={`inline-flex min-h-12 items-center rounded-xl px-1 text-xl font-extrabold leading-none text-slate-900 active:scale-95 dark:text-white ${
-                    speaking === `prompt-${partIndex}` ? "bg-apricot/20" : ""
-                  }`}
-                >
-                  {part}
-                </button>
-              ) : null,
-            )}
-            <span className="inline-flex min-h-12 items-center px-1 text-base font-bold leading-none text-slate-500">
+            <div className="flex items-start">
+              <button
+                type="button"
+                data-review="listen"
+                data-review-listen={item.id}
+                aria-label="استمع إلى الجملة"
+                onClick={() => speak("sentence", item.spoken)}
+                className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-apricot-deep transition-transform active:scale-95 dark:text-apricot ${
+                  speaking === "sentence" ? "bg-apricot/20" : ""
+                }`}
+              >
+                <SpeakerIcon large />
+              </button>
+              <div className="flex min-w-0 flex-1 flex-wrap items-center">
+                {promptParts(item.prompt).map((part, partIndex) =>
+                  part.trim() ? (
+                    <button
+                      key={`${item.id}-prompt-${partIndex}`}
+                      type="button"
+                      dir="ltr"
+                      onClick={() =>
+                        speak(`prompt-${partIndex}`, spokenWord(part))
+                      }
+                      className={`inline-flex min-h-12 items-center rounded-xl px-1 text-xl font-extrabold leading-none text-slate-900 active:scale-95 dark:text-white ${
+                        speaking === `prompt-${partIndex}` ? "bg-apricot/20" : ""
+                      }`}
+                    >
+                      {part}
+                    </button>
+                  ) : null,
+                )}
+              </div>
+            </div>
+            <p className="ps-12 text-base font-bold leading-5 text-slate-500">
               ({item.sentenceType})
-            </span>
+            </p>
           </div>
 
           <LayoutGroup id={item.id}>
