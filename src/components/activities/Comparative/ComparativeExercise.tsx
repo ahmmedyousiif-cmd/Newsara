@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { FeedbackSheet } from "@/components/activities/TranslateWord/FeedbackSheet";
 import { LessonTopBar } from "@/components/activities/WordMeaning/LessonTopBar";
 import { ExerciseCompletionCard } from "@/components/activities/SentenceBuild/ExerciseCompletionCard";
@@ -162,6 +162,10 @@ export function ComparativeExercise({ activity }: { activity: ComparativeActivit
   if (!item) return null;
   const praise = encouragementForStep(index, items.length);
   const shown = built ?? item.adjective;
+  const longestForm = [item.adjective, item.erText, item.moreText].reduce((best, word) =>
+    word.length > best.length ? word : best,
+  );
+  const chosenPattern = built === item.erText ? "er" : built === item.moreText ? "more" : null;
 
   return (
     <div className="relative mx-auto flex h-dvh min-h-dvh w-full max-w-md flex-col overflow-hidden bg-cream-soft pb-4 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] select-none dark:bg-[#131F24]">
@@ -175,67 +179,78 @@ export function ComparativeExercise({ activity }: { activity: ComparativeActivit
           exit={{ opacity: 0, y: -14 }}
           transition={{ duration: 0.28, ease: "easeOut" }}
         >
-          <div
-            dir="ltr"
-            className={`mx-3 mt-4 rounded-2xl border border-[#EDD9BC] bg-[#FFFDF8] px-3 py-3 shadow-sm dark:border-white/10 dark:bg-white/5 ${
-              shake ? "animate-shake" : ""
-            }`}
-          >
-            <div className="flex items-start gap-1">
-              <button
-                type="button"
-                aria-label="استمع"
-                onClick={() =>
-                  speak(feedback === "SUCCESS" ? item.spoken : `${item.left}. ${item.adjective}. ${item.right}.`)
-                }
-                className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-apricot-deep active:scale-95 dark:text-apricot ${
-                  speaking ? "bg-apricot/20" : ""
-                }`}
-              >
-                <SpeakerIcon />
-              </button>
-              <div className="min-w-0 flex-1">
-                <div className="grid grid-cols-2 gap-2">
-                  <SideCard label={item.left} onHear={() => speak(item.left)} />
-                  <SideCard label={item.right} onHear={() => speak(item.right)} />
+          <LayoutGroup id={item.id}>
+            <div
+              dir="ltr"
+              data-review-shake={shake ? "1" : "0"}
+              className="mx-3 mt-4 rounded-2xl border border-[#EDD9BC] bg-[#FFFDF8] px-3 py-5 shadow-sm dark:border-white/10 dark:bg-white/5"
+            >
+              <div className="flex items-start gap-1">
+                <button
+                  type="button"
+                  aria-label="استمع"
+                  onClick={() =>
+                    speak(feedback === "SUCCESS" ? item.spoken : `${item.left}. ${item.adjective}. ${item.right}.`)
+                  }
+                  className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-apricot-deep active:scale-95 dark:text-apricot ${
+                    speaking ? "bg-apricot/20" : ""
+                  }`}
+                >
+                  <SpeakerIcon />
+                </button>
+                <div className="min-w-0 flex-1">
+                  <div className="grid grid-cols-2 gap-3">
+                    <SideCard label={item.left} onHear={() => speak(item.left)} />
+                    <SideCard label={item.right} onHear={() => speak(item.right)} />
+                  </div>
+                  <p className="mt-4 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-lg font-extrabold leading-none text-slate-900 dark:text-white">
+                    <span>is</span>
+                    <span className="relative inline-flex items-center justify-center">
+                      <span aria-hidden className="invisible whitespace-nowrap px-0.5">
+                        {longestForm}
+                      </span>
+                      <span className="absolute inset-0 flex items-center justify-center">
+                        {chosenPattern ? (
+                          <PatternChip
+                            id={`${item.id}-${chosenPattern}`}
+                            label={shown}
+                            placed
+                            onSelect={() => speak(shown)}
+                          />
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => speak(item.adjective)}
+                            className="text-lg font-extrabold text-apricot-deep active:scale-95 dark:text-apricot"
+                          >
+                            {item.adjective}
+                          </button>
+                        )}
+                      </span>
+                    </span>
+                    <span>than</span>
+                  </p>
                 </div>
-                <p className="mt-3 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-lg font-extrabold leading-none text-slate-900 dark:text-white">
-                  <span>is</span>
-                  <motion.button
-                    key={shown}
-                    type="button"
-                    initial={{ scale: 0.86, opacity: 0.4 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.28, ease: "easeOut" }}
-                    onClick={() => speak(shown)}
-                    className="rounded-lg px-1 text-apricot-deep active:scale-95 dark:text-apricot"
-                  >
-                    {shown}
-                  </motion.button>
-                  <span>than</span>
-                </p>
               </div>
             </div>
-          </div>
 
-          <div dir="ltr" className="mt-3 grid shrink-0 grid-cols-2 gap-2 px-3">
-            <button
-              type="button"
-              disabled={Boolean(feedback || built)}
-              onClick={() => apply("er")}
-              className="flex min-h-12 items-center justify-center rounded-2xl border-2 border-b-4 border-[#EDD9BC] bg-card text-lg font-extrabold text-black active:scale-95 disabled:opacity-70 dark:border-white/10 dark:text-white"
-            >
-              + er
-            </button>
-            <button
-              type="button"
-              disabled={Boolean(feedback || built)}
-              onClick={() => apply("more")}
-              className="flex min-h-12 items-center justify-center rounded-2xl border-2 border-b-4 border-[#EDD9BC] bg-card text-lg font-extrabold text-black active:scale-95 disabled:opacity-70 dark:border-white/10 dark:text-white"
-            >
-              more
-            </button>
-          </div>
+            <div dir="ltr" className="mt-12 flex shrink-0 flex-row flex-nowrap items-stretch gap-4 px-4">
+              {(["er", "more"] as const).map((pattern) => {
+                const taken = chosenPattern === pattern;
+                if (taken) return <span key={pattern} aria-hidden className="min-h-12 min-w-0 flex-1" />;
+                return (
+                  <PatternChip
+                    key={pattern}
+                    id={`${item.id}-${pattern}`}
+                    label={pattern === "er" ? "+ er" : "more"}
+                    placed={false}
+                    disabled={Boolean(feedback || built)}
+                    onSelect={() => apply(pattern)}
+                  />
+                );
+              })}
+            </div>
+          </LayoutGroup>
         </motion.div>
       </AnimatePresence>
       {feedback ? (
@@ -250,6 +265,38 @@ export function ComparativeExercise({ activity }: { activity: ComparativeActivit
         />
       ) : null}
     </div>
+  );
+}
+
+function PatternChip({
+  id,
+  label,
+  placed,
+  disabled = false,
+  onSelect,
+}: {
+  id: string;
+  label: string;
+  placed: boolean;
+  disabled?: boolean;
+  onSelect: () => void;
+}) {
+  return (
+    <motion.button
+      type="button"
+      layout
+      layoutId={id}
+      disabled={disabled}
+      onClick={onSelect}
+      transition={{ layout: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } }}
+      className={
+        placed
+          ? "inline-flex items-center whitespace-nowrap bg-transparent px-0.5 text-lg font-extrabold leading-none text-apricot-deep shadow-none active:scale-95 dark:text-apricot"
+          : "inline-flex min-h-12 min-w-0 flex-1 items-center justify-center rounded-2xl border-2 border-b-4 border-[#EDD9BC] bg-card text-lg font-extrabold text-black active:scale-95 disabled:opacity-70 dark:border-white/10 dark:text-white"
+      }
+    >
+      {label}
+    </motion.button>
   );
 }
 

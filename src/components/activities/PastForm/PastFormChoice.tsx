@@ -273,6 +273,7 @@ export function PastFormChoice({ activity }: { activity: PastFormActivity }) {
 
   if (!item) return null;
   const rows = promptRows(prompt);
+  const longestOption = item.options.reduce((best, word) => (word.length > best.length ? word : best), "");
 
   return (
     <div className="relative mx-auto flex h-dvh min-h-dvh w-full max-w-md flex-col overflow-hidden bg-cream-soft pb-4 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] select-none dark:bg-[#131F24]">
@@ -290,9 +291,8 @@ export function PastFormChoice({ activity }: { activity: PastFormActivity }) {
           <LayoutGroup id={item.id}>
           <div
             dir="ltr"
-            className={`mx-3 mt-4 rounded-2xl border border-[#EDD9BC] bg-[#FFFDF8] px-2 py-3 shadow-sm dark:border-white/10 dark:bg-white/5 ${
-              index > 0 ? "animate-question-shift" : ""
-            } ${shake ? "animate-shake" : ""}`}
+            data-review-shake={shake ? "1" : "0"}
+            className="mx-3 mt-4 rounded-2xl border border-[#EDD9BC] bg-[#FFFDF8] px-3 py-5 shadow-sm dark:border-white/10 dark:bg-white/5"
           >
             <div className="flex items-start">
               <button
@@ -322,21 +322,24 @@ export function PastFormChoice({ activity }: { activity: PastFormActivity }) {
                             <span
                               key={`${item.id}-blank`}
                               data-review="blank"
-                              className="mx-1 inline-flex items-center"
+                              className="relative mx-1 inline-flex items-center justify-center"
                             >
-                              {selected ? (
-                                <ChoiceTile
-                                  token={selected}
-                                  placed
-                                  palette={palette}
-                                  speaking={speaking === selected.id}
-                                  onSelect={removeToken}
-                                />
-                              ) : (
-                                <span className="inline-block min-w-10 border-b-2 border-dashed border-[#E8893A] text-lg leading-none text-transparent">
-                                  ____
-                                </span>
-                              )}
+                              <span aria-hidden className="invisible whitespace-nowrap px-0.5 text-lg font-extrabold">
+                                {longestOption}
+                              </span>
+                              <span className="absolute inset-0 flex items-center justify-center">
+                                {selected ? (
+                                  <ChoiceTile
+                                    token={selected}
+                                    placed
+                                    palette={palette}
+                                    speaking={speaking === selected.id}
+                                    onSelect={removeToken}
+                                  />
+                                ) : (
+                                  <span className="inline-block w-8 border-b-2 border-dashed border-[#E8893A]" />
+                                )}
+                              </span>
                             </span>
                           );
                         }
@@ -361,25 +364,18 @@ export function PastFormChoice({ activity }: { activity: PastFormActivity }) {
             </div>
           </div>
 
-            <div dir="ltr" className="mt-3 flex shrink-0 flex-row flex-wrap gap-2 px-3">
+            <div dir="ltr" className="mt-12 flex shrink-0 flex-row flex-nowrap items-stretch gap-4 px-4">
               {bank.map((token) => {
                 const taken = selectedId === token.id;
                 if (taken) {
-                  return (
-                    <span
-                      key={token.id}
-                      aria-hidden
-                      className="inline-flex min-h-12 min-w-12 rounded-2xl border-2 border-transparent px-3 opacity-0"
-                    >
-                      {token.text}
-                    </span>
-                  );
+                  return <span key={token.id} aria-hidden className="min-h-12 min-w-0 flex-1" />;
                 }
                 return (
                   <ChoiceTile
                     key={token.id}
                     token={token}
                     placed={false}
+                    wide
                     palette={palette}
                     speaking={speaking === token.id}
                     onSelect={() => {
@@ -411,12 +407,14 @@ export function PastFormChoice({ activity }: { activity: PastFormActivity }) {
 function ChoiceTile({
   token,
   placed,
+  wide = false,
   palette,
   speaking,
   onSelect,
 }: {
   token: Token;
   placed: boolean;
+  wide?: boolean;
   palette: (typeof chipColors)[keyof typeof chipColors];
   speaking: boolean;
   onSelect: () => void;
@@ -441,7 +439,9 @@ function ChoiceTile({
           ? `inline-flex items-center whitespace-nowrap border-0 bg-transparent px-px py-0 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] text-lg font-extrabold leading-none text-slate-900 shadow-none active:scale-95 dark:text-white ${
               speaking ? "rounded-lg bg-apricot/20" : ""
             }`
-          : "inline-flex min-h-12 min-w-12 touch-manipulation items-center justify-center rounded-2xl border-2 border-b-4 px-3 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] text-lg font-extrabold leading-none text-black shadow-sm active:scale-95 dark:text-white"
+          : `inline-flex min-h-12 touch-manipulation items-center justify-center rounded-2xl border-2 border-b-4 px-2 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] text-lg font-extrabold leading-none text-black shadow-sm active:scale-95 dark:text-white ${
+              wide ? "min-w-0 flex-1" : "min-w-12"
+            }`
       }
     >
       {token.text}
