@@ -4,5 +4,5 @@
  * above it when the screen has little free space.
  */
 export function choiceGridClass(_count: number, padded = true): string {
-  return `mt-auto mb-8 flex w-full shrink-0 flex-wrap content-start items-center justify-center gap-3 pt-8 ${padded ? "px-3" : ""}`;
+  return `mt-auto mb-20 flex w-full shrink-0 flex-wrap content-start items-center justify-center gap-3 pt-8 ${padded ? "px-3" : ""}`;
 }

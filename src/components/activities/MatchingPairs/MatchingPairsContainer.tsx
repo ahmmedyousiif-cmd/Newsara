@@ -176,7 +176,7 @@ export function MatchingPairsContainer({
 
       <div aria-hidden className="min-h-8 flex-1" />
       <div
-        className="mb-6 grid shrink-0 grid-cols-2 content-start items-stretch gap-3"
+        className="mb-14 grid shrink-0 grid-cols-2 content-start items-stretch gap-3"
         dir="ltr"
       >
         <div className="flex flex-col gap-3">
