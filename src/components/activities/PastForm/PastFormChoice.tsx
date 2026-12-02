@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { FeedbackSheet } from "@/components/activities/TranslateWord/FeedbackSheet";
 import { LessonTopBar } from "@/components/activities/WordMeaning/LessonTopBar";
+import { LessonIntro } from "@/components/activities/LessonIntro";
 import { ExerciseCompletionCard } from "@/components/activities/SentenceBuild/ExerciseCompletionCard";
 import { formatArabicDate, encouragementForStep } from "@/lib/rewardCopy";
 import { recordExerciseResult } from "@/lib/learningProgress";
@@ -243,31 +244,29 @@ export function PastFormChoice({ activity }: { activity: PastFormActivity }) {
 
   if (!started) {
     return (
-      <div
-        dir="rtl"
-        className="mx-auto flex h-dvh min-h-dvh w-full max-w-md flex-col overflow-hidden bg-cream-soft px-4 py-5 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] dark:bg-[#131F24]"
-      >
-        <h1 className="text-center text-2xl font-extrabold text-foreground">اختيار شكل الفعل</h1>
-        <p className="mt-2 text-center text-sm font-bold text-muted">
-          إذا كان الكلام عن الماضي، نختار شكل الفعل الماضي.
-        </p>
-        <div className="mt-4 rounded-2xl border border-card-border bg-card px-4 py-4">
-          <p dir="ltr" className="text-start text-lg font-extrabold text-foreground">
-            Yesterday, I ______ my grandmother.
-          </p>
-          <p className="mt-3 text-sm font-bold text-foreground">visit الأصل. visiting مستمر. visited ماضٍ.</p>
-          <p dir="ltr" className="mt-2 text-start text-lg font-extrabold text-apricot-deep">
-            visited
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => setStarted(true)}
-          className="mt-5 flex min-h-12 w-full items-center justify-center rounded-2xl bg-apricot text-base font-extrabold text-white active:scale-95"
-        >
-          ابدأ التمرين
-        </button>
-      </div>
+      <LessonIntro
+        titleAr="اختيار شكل الفعل"
+        titleEn="Choose the Past Form"
+        onStart={() => setStarted(true)}
+        cards={[
+          {
+            step: "١. الفكرة",
+            title: "متى نستخدمه؟",
+            body: "إذا كان الكلام عن شيء حدث في الماضي، نختار شكل الفعل الذي يناسب ذلك الزمن.",
+          },
+          {
+            step: "٢. القاعدة",
+            title: "ثلاثة أشكال",
+            body: "visit هو الأصل.\nvisiting للفعل المستمر.\nvisited للماضي.\nتنبيه: مع Yesterday لا نختار visiting.",
+          },
+          {
+            step: "٣. مثال",
+            title: "انظر ثم طبّق",
+            body: "الكلام عن الأمس، لذلك نضع شكل الماضي.",
+            example: "Yesterday, I visited my grandmother.",
+          },
+        ]}
+      />
     );
   }
 

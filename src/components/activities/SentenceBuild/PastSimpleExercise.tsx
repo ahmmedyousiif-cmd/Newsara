@@ -10,6 +10,7 @@ import { normalizeAnswer } from "@/lib/typo";
 import type { SentenceBuildActivity, SentenceBuildItem } from "@/types/sentenceBuild";
 import { PremiumTTSManager } from "@/utils/PremiumTTSManager";
 import { LessonTopBar } from "@/components/activities/WordMeaning/LessonTopBar";
+import { LessonIntro } from "@/components/activities/LessonIntro";
 import { ExerciseCompletionCard } from "./ExerciseCompletionCard";
 import { recordExerciseResult } from "@/lib/learningProgress";
 
@@ -272,39 +273,30 @@ export function PastSimpleExercise({ activity }: PastSimpleExerciseProps) {
 
   if (!started) {
     return (
-      <div
-        dir="rtl"
-        className="mx-auto flex h-dvh min-h-dvh w-full max-w-md flex-col overflow-hidden bg-cream-soft px-4 py-5 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] dark:bg-[#131F24]"
-      >
-        <h1 className="text-center text-2xl font-extrabold text-foreground">الماضي البسيط</h1>
-        <p className="mt-2 text-center text-sm font-bold text-muted">
-          ثلاث طرق لبناء الجملة. اقرأها ثم ابدأ الترتيب.
-        </p>
-        <ul className="mt-4 flex flex-col gap-3">
-          <li className="rounded-2xl border border-card-border bg-card px-4 py-3">
-            <p className="text-sm font-extrabold text-apricot-deep">الإثبات</p>
-            <p className="mt-1 text-sm font-bold text-foreground">نستخدم شكل الفعل في الماضي.</p>
-            <p dir="ltr" className="mt-1 text-start text-lg font-extrabold text-foreground">I visited.</p>
-          </li>
-          <li className="rounded-2xl border border-card-border bg-card px-4 py-3">
-            <p className="text-sm font-extrabold text-apricot-deep">النفي</p>
-            <p className="mt-1 text-sm font-bold text-foreground">did not ثم أصل الفعل، لا نضيف ed.</p>
-            <p dir="ltr" className="mt-1 text-start text-lg font-extrabold text-foreground">I did not visit.</p>
-          </li>
-          <li className="rounded-2xl border border-card-border bg-card px-4 py-3">
-            <p className="text-sm font-extrabold text-apricot-deep">السؤال</p>
-            <p className="mt-1 text-sm font-bold text-foreground">Did ثم الفاعل ثم أصل الفعل.</p>
-            <p dir="ltr" className="mt-1 text-start text-lg font-extrabold text-foreground">Did I visit?</p>
-          </li>
-        </ul>
-        <button
-          type="button"
-          onClick={() => setStarted(true)}
-          className="mt-5 flex min-h-12 w-full items-center justify-center rounded-2xl bg-apricot text-base font-extrabold text-white active:scale-95"
-        >
-          ابدأ التمرين
-        </button>
-      </div>
+      <LessonIntro
+        titleAr="الماضي البسيط"
+        titleEn="Past Simple"
+        onStart={() => setStarted(true)}
+        cards={[
+          {
+            step: "١. الفكرة",
+            title: "متى نستخدمه؟",
+            body: "نتكلم عن شيء حدث وانتهى في الماضي، مثل أمس أو قبل يومين.",
+          },
+          {
+            step: "٢. القاعدة",
+            title: "ثلاث حالات",
+            body: "الإثبات: شكل الماضي، مثل visited.\nالنفي: did not ثم أصل الفعل.\nالسؤال: Did ثم الفاعل ثم أصل الفعل.\nتنبيه: بعد did not و Did لا نضيف ed.",
+            example: "I visited.  /  I did not visit.  /  Did I visit?",
+          },
+          {
+            step: "٣. مثال",
+            title: "انظر ثم رتّب",
+            body: "جملة إثبات كاملة عن الماضي.",
+            example: "Yesterday, I visited my grandmother.",
+          },
+        ]}
+      />
     );
   }
 

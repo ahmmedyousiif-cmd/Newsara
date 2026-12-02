@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { FeedbackSheet } from "@/components/activities/TranslateWord/FeedbackSheet";
 import { LessonTopBar } from "@/components/activities/WordMeaning/LessonTopBar";
+import { LessonIntro } from "@/components/activities/LessonIntro";
 import { ExerciseCompletionCard } from "@/components/activities/SentenceBuild/ExerciseCompletionCard";
 import { encouragementForStep, formatArabicDate } from "@/lib/rewardCopy";
 import { recordExerciseResult } from "@/lib/learningProgress";
@@ -139,25 +140,29 @@ export function ComparativeExercise({ activity }: { activity: ComparativeActivit
 
   if (!started) {
     return (
-      <div
-        dir="rtl"
-        className="mx-auto flex h-dvh min-h-dvh w-full max-w-md flex-col overflow-hidden bg-cream-soft px-4 py-5 font-[family-name:var(--font-cairo-family),Cairo,sans-serif] dark:bg-[#131F24]"
-      >
-        <h1 className="text-center text-2xl font-extrabold text-foreground">موضوع جديد بلسن1</h1>
-        <p dir="ltr" className="mt-1 text-center text-sm font-extrabold text-amber">
-          Comparative Adjectives
-        </p>
-        <p className="mt-3 text-center text-sm font-bold text-muted">
-          للصفة القصيرة نضيف er، وللصفة الطويلة نضع more، ثم than.
-        </p>
-        <button
-          type="button"
-          onClick={() => setStarted(true)}
-          className="mt-5 flex min-h-12 w-full items-center justify-center rounded-2xl bg-apricot text-base font-extrabold text-white active:scale-95"
-        >
-          ابدأ التمرين
-        </button>
-      </div>
+      <LessonIntro
+        titleAr="الصفات المقارنة"
+        titleEn="Comparative Adjectives"
+        onStart={() => setStarted(true)}
+        cards={[
+          {
+            step: "١. الفكرة",
+            title: "متى نستخدمها؟",
+            body: "عندما نقارن بين شخصين أو شيئين، ونقول أيهما أكثر في الصفة.",
+          },
+          {
+            step: "٢. القاعدة",
+            title: "طريقتان",
+            body: "الصفة القصيرة: نضيف er ثم than.\nالصفة الطويلة: نضع more قبلها ثم than.\nتنبيه: لا نقول more tall، ولا interestinger.",
+          },
+          {
+            step: "٣. مثال",
+            title: "انظر ثم طبّق",
+            body: "tall صفة قصيرة، لذلك نضيف er.",
+            example: "Ali is taller than Omar.",
+          },
+        ]}
+      />
     );
   }
 
